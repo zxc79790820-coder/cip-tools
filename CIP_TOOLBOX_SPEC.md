@@ -38,7 +38,7 @@ JS 命名空間：`LAMP`、`WO`、`POSM`、`TC`、`PC`、`SCAN`、`URGENT`、`SH
 | 分類（key） | 工具 |
 |---|---|
 | 印前工具（prepress） | A 主燈彙整、B 工單分析 |
-| 輸出工具（output） | （暫無，分類頁顯示「這個分類目前還沒有工具」） |
+| 輸出工具（output） | J ICC 校色檔更新日誌、K 1F 耗材剩餘 |
 | 後製工具（post） | F 貼紙掃碼清點、H 出件明細 |
 | 業務工具（sales） | C POSM 包裝清單 |
 | 會計工具（acct） | D 天成快遞對帳 |
@@ -270,6 +270,21 @@ action：`getDirectory`（通行碼）、`saveDirectory`（manager，帶 `baseVe
 模擬模式 `?mock=1` 使用假名小版面。
 
 ---
+
+## Tool K：1F 耗材剩餘（MATL）
+
+一樓卷材剩餘長度登記，取代原「1F耗材剩餘長度」試算表（原表下拉清單寫死、VLOOKUP 範圍寫死、編號有重複）。
+
+- **後端獨立**：Apps Script 綁定在公司帳號新建的「1F耗材剩餘（工具箱後端）」試算表，**不碰設備維修排程後端**。程式在本機 `~/Scripts/matl_appsscript.gs`（含原表匯入資料，不進 repo）；前端 `MATL` 的 `ENDPOINT` 填 /exec 網址。
+- **權限**：通行碼（`ACCESS_CODE`）＝看清單、新增／修改剩餘、標記用完；主管密碼（`MANAGER_PASSWORD`）＝新增／改名／停用類別與材料。主管密碼只存 sessionStorage。
+- **試算表分頁**：類別、材料、剩餘、操作紀錄。剩餘分頁的「（參考）」欄是寫入當下的分類／名稱／編號／才數，方便直接看表；前端一律用 id 對應、才數即時算。
+- **規則**：才數＝寬度(cm) × 剩餘長度(cm) ÷ 900，四捨五入到 0.01。材料以 id 對應（原表有 4 組編號重複）。類別、材料名稱重複（忽略空白與大小寫）會被拒絕。停用的類別／材料不出現在新增下拉，已登記的剩餘照常顯示。標記用完＝狀態改「用完」，列保留。
+- **動作**：`ping`、`list`、`snapList`、`snapGet`、`rollAdd`（帶 nonce，可安全重送）、`rollUpdate`、`rollUse`、`mgrCheck`、`catSave`、`matSave`（材料編號參數叫 `matCode`，因為 `code` 已被通行碼占用）。
+- **最後更新**：`list` 回傳 `lastUpdate`（從操作紀錄最後往回找「新增剩餘／修改剩餘／標記用完／原表匯入」），畫面上方顯示時間、操作人、動作；每一列也顯示自己的最後更新時間。
+- **每月盤點**（v1.1）：Apps Script 時間觸發器每月 1 號 09 點（時區須為 Asia/Taipei，實際在 09:00～10:00 間）執行 `monthlySnapshot`，把當下在庫存成「盤點_上個月」分頁，並在「盤點紀錄」分頁記索引。同月份只存一次。前端「📋 每月盤點表」用 `snapList`／`snapGet` 檢視與匯出；模擬模式另有 `mockSnap` 按鈕可立即模擬。
+- **日期防護**：文字欄建立時就設成純文字（`@`），讀取時遇到 Date 物件也轉回字串。
+- **模擬模式**：`?mock=1`，資料存 localStorage `cipMatl:mockDb`（假材料名稱），通行碼 demo／主管 mgr123。
+- **測試**：後端用 `jsc` 搭配假的 SpreadsheetApp 跑；匯入後總才數須等於原表 E 欄合計 33,345.27。
 
 ## XlsxBuilder（共用模組）
 

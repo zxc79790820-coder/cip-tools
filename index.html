@@ -1631,6 +1631,69 @@ button.mt-chip.ph:hover{background:#cfe5f8}
   .ic-al-b{width:100%}
   .ic-al-b .ic-b{flex:1 1 0}
 }
+/* ── Tool K：1F 耗材剩餘（前綴 mk-；彈窗／表單沿用 mt-）── */
+.mk-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.mk-sc{border-radius:9px;padding:10px 14px;border:1px solid var(--cip-border);border-left:6px solid var(--cip-orange);background:#fff;min-width:0}
+.mk-sc b{display:block;font-size:26px;line-height:1.15;color:var(--cip-text)}
+.mk-sc span{font-size:12px;font-weight:600;color:var(--cip-text2)}
+.mk-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.mk-bar .btn{padding:8px 14px}
+.mk-bar select,.mk-bar input{width:auto;min-width:130px}
+.mk-meta{margin-left:auto;font-size:12px;color:var(--cip-text3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mk-msg{margin-bottom:12px;padding:10px 14px;border-radius:6px;font-size:13px;line-height:1.6;background:#f4f1ec;color:var(--cip-text2)}
+.mk-msg.err{background:#fdecea;color:#b71c1c;border:1px solid #f1b9b3}
+.mk-msg a{color:inherit;font-weight:700;cursor:pointer;text-decoration:underline;margin-left:8px}
+.mk-empty{padding:26px;text-align:center;color:var(--cip-text3);font-size:13px;background:#fff;border:1px dashed var(--cip-border2);border-radius:9px;line-height:1.8}
+.mk-cc{background:#fff;border:1px solid var(--cip-border);border-radius:10px;margin-bottom:14px;overflow:hidden;min-width:0}
+.mk-ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 14px;background:var(--cip-offwhite);border-bottom:1px solid var(--cip-border)}
+.mk-cn{font-size:15px;font-weight:700}
+.mk-cs{font-size:12.5px;color:var(--cip-text2)}
+.mk-ch .mk-b{margin-left:auto}
+.mk-b{border:1px solid var(--cip-border2);background:#fff;border-radius:6px;padding:5px 10px;font-size:12.5px;cursor:pointer;color:var(--cip-text);font-family:inherit;white-space:nowrap}
+.mk-b:hover{border-color:var(--cip-charcoal);background:var(--cip-offwhite)}
+.mk-b.p{background:var(--cip-orange);border-color:var(--cip-orange);color:#fff;font-weight:600}
+.mk-b.d{color:#b71c1c;border-color:#f1b9b3}
+.mk-b.d:hover{background:#fdecea}
+.mk-tw{overflow-x:auto}
+.mk-t{width:100%;border-collapse:collapse;font-size:13px}
+.mk-t th{text-align:left;font-size:12px;font-weight:600;color:var(--cip-text2);padding:8px 10px;background:#fbfaf8;border-bottom:1px solid var(--cip-border);white-space:nowrap}
+.mk-t td{padding:8px 10px;border-bottom:1px solid #f0ece4;vertical-align:top;word-break:break-word}
+.mk-t tr:last-child td{border-bottom:0}
+.mk-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mk-t .mk-code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--cip-text2);white-space:nowrap}
+.mk-t .mk-sub td{background:#fbfaf8;font-weight:600;font-size:12.5px}
+.mk-ops{white-space:nowrap;display:flex;gap:6px}
+.mk-off{opacity:.55}
+.mk-tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600;background:#eee;color:#666;margin-left:6px;vertical-align:middle}
+.mk-info{font-size:12.5px;color:var(--cip-text2);background:var(--cip-offwhite);border-radius:6px;padding:7px 10px;line-height:1.6;min-height:34px}
+.mk-cai{font-size:14px;font-weight:700;color:var(--cip-text)}
+.mk-link{font-size:12.5px;color:var(--cip-gold);cursor:pointer;text-decoration:underline;background:none;border:0;padding:0;font-family:inherit;margin-right:auto}
+.mk-mg{max-height:64vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.mk-mg .mk-cc{margin-bottom:0}
+.mk-last{grid-column:1/-1;font-size:13px;color:var(--cip-text2);background:#fff;border:1px solid var(--cip-border);border-radius:8px;padding:8px 14px}
+.mk-last b{color:var(--cip-text);font-size:14px}
+.mk-when{white-space:nowrap;font-size:12.5px}
+.mk-when span{color:var(--cip-text3)}
+@media(max-width:1100px){
+  .mk-tw{overflow-x:visible}
+  .mk-t.rs thead{display:none}
+  .mk-t.rs,.mk-t.rs tbody,.mk-t.rs tr,.mk-t.rs td{display:block;width:100%}
+  .mk-t.rs tr{padding:10px 14px 8px;border-bottom:8px solid var(--cip-warm);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px}
+  .mk-t.rs tr:last-child{border-bottom:0}
+  .mk-t.rs td{display:flex;gap:10px;padding:4px 0;border-bottom:0;text-align:left;min-width:0}
+  .mk-t.rs td::before{content:attr(data-l);flex:0 0 70px;font-size:12px;font-weight:600;color:var(--cip-text3)}
+  .mk-t.rs td.n{text-align:left}
+  .mk-t.rs td.w{grid-column:1/-1}
+  .mk-t.rs td.mk-ops::before{display:none}
+  .mk-t.rs .mk-ops .mk-b{padding:8px 13px;font-size:13px}
+}
+@media(max-width:560px){
+  .mk-t.rs tr{grid-template-columns:minmax(0,1fr)}
+  .mk-sum{gap:6px}.mk-sc{padding:8px}.mk-sc b{font-size:21px}
+  .mk-bar .btn{flex:1 1 auto;justify-content:center;padding:8px 10px}
+  .mk-bar select,.mk-bar input{flex:1 1 45%}
+  .mk-meta{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -2372,6 +2435,23 @@ button.mt-chip.ph:hover{background:#cfe5f8}
       <div id="ic-body"></div>
     </div><!-- /panel-icc -->
 
+    <!-- ══════════════════════════════
+         TOOL K: 1F 耗材剩餘
+    ══════════════════════════════ -->
+    <div class="tool-panel" id="panel-matl">
+      <div class="page-head">
+        <div class="page-head-icon">🧻</div>
+        <div>
+          <div class="page-head-title">1F 耗材剩餘</div>
+          <div class="page-head-sub">一樓卷材剩餘長度登記：先選類別、再選材料，自動換算才數</div>
+        </div>
+      </div>
+      <div class="mk-sum" id="mk-sum"></div>
+      <div class="mk-bar" id="mk-bar"></div>
+      <div class="mk-msg" id="mk-msg" hidden></div>
+      <div id="mk-body"></div>
+    </div><!-- /panel-matl -->
+
 
   </div><!-- /content -->
 </div><!-- /main-area -->
@@ -2406,13 +2486,14 @@ const TOOL_META = {
   maint: { title: '設備維修排程', sub: '同事報修 → 工程師排程 → 故障通知 → 稼動率' },
   ext:  { title: '分機表', sub: '各樓層分機與人員位置' },
   icc:  { title: 'ICC 校色檔更新日誌', sub: '輸出機台 ICC profile 更新／驗證紀錄與到期提醒' },
+  matl: { title: '1F 耗材剩餘', sub: '一樓卷材剩餘長度登記：先選類別、再選材料，自動換算才數' },
 };
 
 /* ── 工具分類（唯一正本：側欄、首頁、分類頁都由這裡產生）──
    新增工具：把 id 加進所屬分類的 tools，並在 TOOL_INFO 補一筆卡片資料。 */
 const TOOL_CATS = [
   { key: 'prepress', name: '印前工具', icon: '🎨', desc: '工單資料篩選、分類與整理',       tools: ['lamp', 'wo'] },
-  { key: 'output',   name: '輸出工具', icon: '🖨️', desc: '輸出機台校色與輸出相關工具',       tools: ['icc'], badge: 'ic-badge' },
+  { key: 'output',   name: '輸出工具', icon: '🖨️', desc: '輸出機台校色、耗材剩餘與輸出相關工具', tools: ['icc', 'matl'], badge: 'ic-badge' },
   { key: 'post',     name: '後製工具', icon: '✂️', desc: '後製清點、包裝與出件',           tools: ['scan', 'ship'] },
   { key: 'sales',    name: '業務工具', icon: '💼', desc: '業務專案與客戶需求',             tools: ['posm'] },
   { key: 'acct',     name: '會計工具', icon: '🧾', desc: '帳務核對',                       tools: ['tc'] },
@@ -2428,6 +2509,7 @@ const TOOL_INFO = {
   urgent: { icon: '🚨', tag: 'G', desc: 'ERP 每 15 分鐘自動更新，追蹤急件開立、生產進度與各站別負載。' },
   ship:   { icon: '📦', tag: 'H', desc: '包裝掃碼登錄的資料依施工地點彙整，供出件人員登打貨運或匯出。' },
   icc:    { icon: '🎨', tag: 'J', desc: '記錄每台輸出機各個 ICC 校色檔的更新與驗證，預設每季到期，快到期或過期會主動提醒。' },
+  matl:   { icon: '🧻', tag: 'K', desc: '登記一樓卷材剩餘長度，先選類別再選材料，自動帶出編號並換算才數；主管可自行增加類別與材料選項。' },
   maint:  { icon: '🛠️', tag: 'I', desc: '同事線上報修，設備工程師排程維修、休假與外出，可寄故障／恢復通知給全公司，並統計稼動率。' },
 };
 const catOf = id => TOOL_CATS.find(c => c.tools.indexOf(id) >= 0) || null;
@@ -7900,6 +7982,650 @@ const ICC = (() => {
 })();
 
 /* ── /TOOL J ── */
+
+/* ════════════════════════════════════════════════
+   TOOL K — 1F 耗材剩餘  (namespace: MATL)
+   獨立後端：Apps Script 綁定在公司帳號的「1F耗材剩餘（工具箱後端）」試算表（程式本機 ~/Scripts/matl_appsscript.gs，不進 repo）。
+   類別／材料／剩餘資料一律由後端提供；本檔只有渲染與操作邏輯，模擬後端用的是假材料名稱。
+   通行碼＝看清單、登記剩餘；主管密碼＝增加／修改／停用類別與材料選項。
+   重用 MAINT.api 的 modal／toast／esc，不另寫一份。
+════════════════════════════════════════════════ */
+const MATL = (() => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz-gJqfsupm75DpyyYQCGxY4IQr_Vhw3Ad-SiBcgoGcNaCFfAJHZ93N9NY9LraaPo2I/exec';   // Apps Script /exec（公司帳號部署）（改後端用「管理部署作業→新版本」網址才不變）
+  const MOCK = /[?&]mock=1(?:&|$)/.test(location.search);
+  const api = MAINT.api, esc = api.esc;
+  const $ = id => document.getElementById(id);
+  const K_CODE = 'cipMatl:code', K_PW = 'cipMatl:pw', K_WHO = 'cipMatl:who', K_MOCK = 'cipMatl:mockDb';
+  const store = kind => ({
+    get(k) { try { return window[kind].getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { window[kind].setItem(k, v); } catch (e) { } },
+    del(k) { try { window[kind].removeItem(k); } catch (e) { } }
+  });
+  const ls = store('localStorage'), ss = store('sessionStorage');
+  const S = { cats: [], mats: [], rolls: [], last: null, loaded: false, loading: 0, err: '', active: false, cat: '', q: '', lastLoad: '' };
+  let mgrModal = null, codePrompt = null;
+
+  /* ── 純函式 ── */
+  const cai = (w, l) => Math.round(Number(w) * Number(l) / 900 * 100) / 100;
+  const fmt = n => Number(n || 0).toLocaleString('zh-TW', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtLen = n => Number(n || 0).toLocaleString('zh-TW', { maximumFractionDigits: 1 });
+  const catOf = id => S.cats.find(c => c.id === id) || null;
+  const matOf = id => S.mats.find(m => m.id === id) || null;
+  const rollOf = id => S.rolls.find(r => r.id === id) || null;
+  const matsIn = (cid, onlyActive) => S.mats.filter(m => m.categoryId === cid && (!onlyActive || m.active));
+  const nonce = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const today = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
+
+  /* ════════ 模擬後端（?mock=1）：規則與 matl_appsscript.gs 一致；材料名稱全是假的 ════════ */
+  const MOCK_CODE = 'demo', MOCK_MGR = 'mgr123';
+  function mockSeed() {
+    const cats = ['示範帆布', '示範燈片', '示範PVC'].map((n, i) => ({ id: 'C' + (i + 1), name: n, sort: i + 1, active: true }));
+    const mats = [
+      ['C1', '示範-油性帆布250cm×70M', 'DEMO-A250', 250, 7000], ['C1', '示範-油性帆布320cm×60M', 'DEMO-A320', 320, 6000],
+      ['C2', '示範-半透燈片60吋×60M', 'DEMO-B152', 152, 6000], ['C2', '示範-半透燈片50吋×60M', 'DEMO-B127', 127, 6000],
+      ['C3', '示範-全透PVC 137cm×50M', 'DEMO-C137', 137, 5000]
+    ].map((m, i) => ({ id: 'M' + (i + 1), categoryId: m[0], name: m[1], code: m[2], width: m[3], rollLength: m[4], active: true }));
+    const rolls = [['M1', 1120, '機台後'], ['M1', 6000, ''], ['M2', 3550, ''], ['M3', 800, ''], ['M5', 1300, '']]
+      .map((r, i) => ({ id: 'R' + (i + 1), materialId: r[0], length: r[1], note: r[2], who: '示範', createdAt: '2026-12-01 09:00', updatedAt: '2026-12-01 09:00', status: '在庫' }));
+    return { cats, mats, rolls, seq: 100, last: { at: '2026-12-01 09:00:00', who: '示範', act: '原表匯入', target: '' }, snaps: {} };
+  }
+  function mockDb() {
+    try { const d = JSON.parse(ls.get(K_MOCK) || 'null'); if (d && d.cats) return d; } catch (e) { }
+    const d = mockSeed(); ls.set(K_MOCK, JSON.stringify(d)); return d;
+  }
+  function mockApi(b) {
+    const D = mockDb(), E = (m, c) => ({ ok: false, error: m, errCode: c || 'INVALID' });
+    const save = () => ls.set(K_MOCK, JSON.stringify(D));
+    const now = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+    const str = (v, max, label, req) => { const s = String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); if (req && !s) throw label + '必填'; if (s.length > max) throw label + '不可超過 ' + max + ' 字'; return s; };
+    const num = (v, max, label) => { const n = Number(v); if (v === '' || v == null || !isFinite(n)) throw label + '請填數字'; if (n <= 0) throw label + '必須大於 0'; if (n > max) throw label + '不可超過 ' + max; return Math.round(n * 10) / 10; };
+    const norm = s => String(s).replace(/\s+/g, '').toLowerCase();
+    const a = b.action;
+    const touch = (act, target, who) => { D.last = { at: now() + ':00', who: who || '', act, target }; };
+    const snapRows = () => {
+      const ci = {}, mi = {}; D.cats.slice().sort((x, y) => x.sort - y.sort).forEach((c, i) => { ci[c.id] = i; }); D.mats.forEach((m, i) => { mi[m.id] = i; });
+      return D.rolls.filter(r => r.status !== '用完' && D.mats.some(m => m.id === r.materialId)).map(r => {
+        const m = D.mats.find(x => x.id === r.materialId), c = D.cats.find(x => x.id === m.categoryId);
+        return { _o: [ci[m.categoryId], mi[m.id], -r.length], cat: c ? c.name : '', code: m.code, name: m.name, width: m.width, length: r.length, cai: cai(m.width, r.length), note: r.note, who: r.who, updatedAt: r.updatedAt };
+      }).sort((x, y) => (x._o[0] - y._o[0]) || (x._o[1] - y._o[1]) || (x._o[2] - y._o[2])).map(x => { delete x._o; return x; });
+    };
+    if (a === 'ping') return { ok: true, version: 'mock' };
+    if (b.code !== MOCK_CODE) return E('通行碼錯誤或尚未輸入', 'CODE');
+    if (['mgrCheck', 'catSave', 'matSave'].indexOf(a) >= 0 && b.pw !== MOCK_MGR) return E('主管密碼錯誤', 'AUTH');
+    try {
+      switch (a) {
+        case 'list': return {
+          ok: true, version: 'mock', categories: D.cats.slice().sort((x, y) => x.sort - y.sort), materials: D.mats,
+          rolls: D.rolls.filter(r => r.status !== '用完').map(r => { const m = D.mats.find(x => x.id === r.materialId); return Object.assign({}, r, { cai: m ? cai(m.width, r.length) : 0 }); }),
+          lastUpdate: D.last || null
+        };
+        case 'snapList': return { ok: true, snapshots: Object.keys(D.snaps || {}).sort().reverse().map(k => { const x = D.snaps[k]; return { month: k, savedAt: x.savedAt, how: x.how, count: x.rows.length, cai: Math.round(x.rows.reduce((t, r) => t + r.cai, 0) * 100) / 100 }; }) };
+        case 'snapGet': {
+          if (!/^\d{4}-\d{2}$/.test(String(b.month || ''))) return E('月份格式錯誤');
+          const x = (D.snaps || {})[b.month]; if (!x) return E('找不到 ' + b.month + ' 的盤點表', 'NOTFOUND');
+          return { ok: true, month: b.month, savedAt: x.savedAt, how: x.how, rows: x.rows };
+        }
+        case 'mockSnap': {   // 只有模擬模式有：模擬「每月 1 號 09:00 觸發器」存上個月
+          const d = new Date(); let y = d.getFullYear(), mo = d.getMonth(); if (mo === 0) { y--; mo = 12; }
+          const k = y + '-' + String(mo).padStart(2, '0');
+          D.snaps = D.snaps || {};
+          if (D.snaps[k]) return E(k + ' 已經存過盤點表');
+          D.snaps[k] = { savedAt: now() + ':00', how: '自動', rows: snapRows() }; save();
+          return { ok: true, month: k };
+        }
+        case 'mgrCheck': return { ok: true };
+        case 'rollAdd': {
+          const m = D.mats.find(x => x.id === b.materialId); if (!m) throw '找不到這個材料（可能已被修改），請重新整理';
+          const c = D.cats.find(x => x.id === m.categoryId);
+          if (!m.active) throw '這個材料已停用，不能再新增';
+          if (c && !c.active) throw '這個類別已停用，不能再新增';
+          if (b.nonce && D.rolls.some(x => x.id === 'R' + b.nonce)) return { ok: true, id: 'R' + b.nonce, dup: true };
+          const t = now();
+          const r = { id: b.nonce ? 'R' + b.nonce : 'R' + (++D.seq), materialId: m.id, length: num(b.length, 100000, '剩餘長度'), note: str(b.note, 60, '備註'), who: str(b.who, 20, '登記人'), createdAt: t, updatedAt: t, status: '在庫' };
+          D.rolls.push(r); touch('新增剩餘', m.name, r.who); save(); return { ok: true, id: r.id };
+        }
+        case 'rollUpdate': case 'rollUse': {
+          const r = D.rolls.find(x => x.id === b.id && x.status !== '用完'); if (!r) throw '找不到這筆剩餘材料（可能已被標記用完），請重新整理';
+          const mn = (D.mats.find(x => x.id === r.materialId) || {}).name || '';
+          if (a === 'rollUse') { r.status = '用完'; r.updatedAt = now(); touch('標記用完', mn, b.who); }
+          else { r.length = num(b.length, 100000, '剩餘長度'); r.note = str(b.note, 60, '備註'); r.updatedAt = now(); touch('修改剩餘', mn, b.who); }
+          save(); return { ok: true };
+        }
+        case 'catSave': {
+          const name = str(b.name, 60, '類別名稱', true);
+          const same = D.cats.find(x => norm(x.name) === norm(name) && x.id !== (b.id || '')); if (same) throw '已經有「' + same.name + '」這個類別';
+          if (b.id) { const c = D.cats.find(x => x.id === b.id); if (!c) throw '找不到這個類別，請重新整理'; c.name = name; if (b.active !== undefined) c.active = !!b.active; save(); return { ok: true, id: c.id }; }
+          const c = { id: 'C' + (++D.seq), name, sort: D.cats.reduce((mx, x) => Math.max(mx, x.sort), 0) + 1, active: true };
+          D.cats.push(c); save(); return { ok: true, id: c.id };
+        }
+        case 'matSave': {
+          const c = D.cats.find(x => x.id === b.categoryId); if (!c) throw '請先選類別';
+          const name = str(b.name, 60, '材料名稱', true), code = str(b.matCode, 30, '編號'), width = num(b.width, 1000, '寬度');
+          const rollLength = b.rollLength === '' || b.rollLength == null ? '' : num(b.rollLength, 100000, '原捲長度');
+          const same = D.mats.find(x => norm(x.name) === norm(name) && x.id !== (b.id || '')); if (same) throw '已經有「' + same.name + '」這個材料';
+          if (b.id) {
+            const m = D.mats.find(x => x.id === b.id); if (!m) throw '找不到這個材料，請重新整理';
+            Object.assign(m, { categoryId: c.id, name, code, width, rollLength }); if (b.active !== undefined) m.active = !!b.active;
+            save(); return { ok: true, id: m.id };
+          }
+          const m = { id: 'M' + (++D.seq), categoryId: c.id, name, code, width, rollLength, active: true };
+          D.mats.push(m); save(); return { ok: true, id: m.id };
+        }
+      }
+      return E('不支援的動作：' + a);
+    } catch (e) { if (typeof e === 'string') return E(e); throw e; }
+  }
+
+  /* ════════ 網路層 ════════ */
+  async function rawCall(body) {
+    if (MOCK) { await new Promise(r => setTimeout(r, 120)); return mockApi(JSON.parse(JSON.stringify(body))); }
+    try {
+      const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    } catch (e) { return { ok: false, error: '連線失敗：' + e.message, errCode: 'NET' }; }
+  }
+  /* Google 偶發一次性 404：唯讀類與帶 nonce 的新增自動重送一次；修改／用完／選項類不重送，改重新載入讓人確認 */
+  const RETRY_SAFE = ['ping', 'list', 'mgrCheck', 'rollAdd', 'snapList', 'snapGet'];
+  async function call(action, params) {
+    S.loading++; paintMeta();
+    try {
+      for (let i = 0; i < 5; i++) {
+        const body = Object.assign({ action, code: ls.get(K_CODE) || '' }, params || {});
+        let res = await rawCall(body);
+        if (res && res.errCode === 'NET') {
+          if (RETRY_SAFE.indexOf(action) >= 0) { await new Promise(r => setTimeout(r, 1200)); res = await rawCall(body); }
+          else { setTimeout(() => load(), 300); res = Object.assign({}, res, { error: res.error + '。可能已經存檔成功，畫面已重新載入，請確認後再操作' }); }
+        }
+        if (res && res.ok === false && res.errCode === 'CODE') {
+          const c = await askCode(res.error); if (c === null) return res;
+          ls.set(K_CODE, c); continue;
+        }
+        if (res && res.ok === false && res.errCode === 'AUTH') ss.del(K_PW);
+        return res;
+      }
+      return { ok: false, error: '通行碼錯誤', errCode: 'CODE' };
+    } finally { S.loading--; paintMeta(); }
+  }
+  const errText = res => (res && res.error) || '發生未知錯誤';
+
+  function askCode(why) {
+    if (codePrompt) return codePrompt;
+    codePrompt = new Promise(resolve => {
+      let answered = false;
+      const m = api.openModal({
+        title: '1F 耗材剩餘：請輸入通行碼', backdrop: false,
+        html: '<div class="mt-form"><p class="mt-hint">' + esc(why || '需要通行碼才能使用本工具。') + (MOCK ? '（模擬模式通行碼 demo）' : '') + '</p>' +
+          '<div class="mt-f"><label>通行碼</label><input class="mt-in" id="mk-code-in" type="password" autocomplete="off"></div>' +
+          '<div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-code-ok">確定</button></div></div>',
+        onClose() { if (!answered) { answered = true; codePrompt = null; resolve(null); } }
+      });
+      const done = () => { const v = m.q('#mk-code-in').value.trim(); if (!v) return; answered = true; codePrompt = null; resolve(v); m.close(); };
+      m.q('#mk-code-ok').onclick = done;
+      m.q('#mk-code-in').addEventListener('keydown', e => { if (e.key === 'Enter') done(); });
+    });
+    return codePrompt;
+  }
+
+  /* ════════ 載入 ════════ */
+  async function load() {
+    if (!MOCK && !ENDPOINT) { S.err = 'SETUP'; paintAll(); return false; }
+    const res = await call('list');
+    if (!res || !res.ok) { S.err = errText(res); paintAll(); return false; }
+    S.cats = res.categories || []; S.mats = res.materials || []; S.rolls = res.rolls || []; S.last = res.lastUpdate || null;
+    S.loaded = true; S.err = '';
+    const d = new Date(); S.lastLoad = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    if (S.cat && !catOf(S.cat)) S.cat = '';
+    paintAll();
+    if (mgrModal && !mgrModal.closed) paintMgr();
+    return true;
+  }
+
+  /* ════════ 畫面 ════════ */
+  function visibleRolls() {
+    const q = S.q.trim().toLowerCase();
+    return S.rolls.filter(r => {
+      const m = matOf(r.materialId); if (!m) return false;
+      if (S.cat && m.categoryId !== S.cat) return false;
+      if (!q) return true;
+      return (m.name + ' ' + m.code + ' ' + r.note).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  function sortRolls(list) {
+    const mi = {}; S.mats.forEach((m, i) => { mi[m.id] = i; });
+    return list.slice().sort((a, b) => (mi[a.materialId] - mi[b.materialId]) || (b.length - a.length));
+  }
+  function paintMeta() {
+    const el = $('mk-meta'); if (!el) return;
+    el.innerHTML = (MOCK ? '<span class="mt-tag mock">模擬模式（通行碼 demo／主管 mgr123）</span>' : '') +
+      (S.loading ? '<span>讀取中…</span>' : (S.lastLoad ? '<span>更新於 ' + esc(S.lastLoad) + '</span>' : ''));
+  }
+  function paintBar() {
+    const bar = $('mk-bar'); if (!bar) return;
+    const keepFocus = document.activeElement && document.activeElement.id === 'mk-q';
+    bar.innerHTML =
+      '<button type="button" class="btn btn-primary" data-a="add">＋ 新增剩餘材料</button>' +
+      '<button type="button" class="btn btn-ghost" data-a="mgr">⚙ 材料選項管理</button>' +
+      '<button type="button" class="btn btn-ghost" data-a="exp">⬇ 匯出 Excel</button>' +
+      '<button type="button" class="btn btn-ghost" data-a="snap">📋 每月盤點表</button>' +
+      '<button type="button" class="btn btn-ghost" data-a="reload">↻ 重新整理</button>' +
+      '<select class="mt-in" id="mk-cat" aria-label="篩選類別"><option value="">全部類別</option>' +
+      S.cats.filter(c => c.active || S.rolls.some(r => { const m = matOf(r.materialId); return m && m.categoryId === c.id; }))
+        .map(c => '<option value="' + esc(c.id) + '"' + (c.id === S.cat ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select>' +
+      '<input class="mt-in" id="mk-q" type="search" placeholder="搜尋材料／編號／備註" value="' + esc(S.q) + '">' +
+      '<div class="mk-meta" id="mk-meta"></div>';
+    paintMeta();
+    if (keepFocus) { const q = $('mk-q'); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+  }
+  function paintSum() {
+    const el = $('mk-sum'); if (!el) return;
+    const list = visibleRolls();
+    const kinds = new Set(list.map(r => r.materialId)).size;
+    el.innerHTML = '<div class="mk-sc"><b>' + list.length + '</b><span>在庫卷數</span></div>' +
+      '<div class="mk-sc"><b>' + fmt(list.reduce((s, r) => s + (r.cai || 0), 0)) + '</b><span>剩餘總才數</span></div>' +
+      '<div class="mk-sc"><b>' + kinds + '</b><span>有庫存的材料種類</span></div>' +
+      '<div class="mk-last">🕒 材料使用表最後更新：' + (S.last ? '<b>' + esc(String(S.last.at).slice(0, 16)) + '</b>' +
+        esc('（' + [S.last.who, S.last.act + (S.last.target ? '：' + S.last.target : '')].filter(Boolean).join('・') + '）') : '<b>—</b>') + '</div>';
+  }
+  function paintMsg() {
+    const el = $('mk-msg'); if (!el) return;
+    if (!S.err) { el.hidden = true; return; }
+    el.hidden = false; el.className = 'mk-msg' + (S.err === 'SETUP' ? '' : ' err');
+    el.innerHTML = S.err === 'SETUP'
+      ? '後端尚未部署：請依部署說明建立 Apps Script 後，把 /exec 網址填進 MATL 的 ENDPOINT。網址加 <code>?mock=1</code> 可先用模擬資料試用。'
+      : esc('讀取失敗：' + S.err) + '<a data-a="reload">重試</a>';
+  }
+  function paintBody() {
+    const el = $('mk-body'); if (!el) return;
+    if (!S.loaded) { el.innerHTML = S.err ? '' : '<div class="mk-empty">讀取中…</div>'; return; }
+    const list = sortRolls(visibleRolls());
+    const cats = S.cat ? S.cats.filter(c => c.id === S.cat) : S.cats;
+    let h = '';
+    cats.forEach(c => {
+      const rs = list.filter(r => { const m = matOf(r.materialId); return m && m.categoryId === c.id; });
+      if (!rs.length && !S.cat) return;
+      const sum = rs.reduce((s, r) => s + (r.cai || 0), 0);
+      h += '<div class="mk-cc"><div class="mk-ch"><span class="mk-cn">' + esc(c.name) + (c.active ? '' : '<span class="mk-tag">停用</span>') + '</span>' +
+        '<span class="mk-cs">' + rs.length + ' 卷・' + fmt(sum) + ' 才</span>' +
+        (c.active ? '<button type="button" class="mk-b" data-a="add" data-cat="' + esc(c.id) + '">＋ 新增</button>' : '') + '</div>';
+      if (!rs.length) { h += '<div class="mk-empty" style="border:0">這個類別目前沒有剩餘材料</div></div>'; return; }
+      h += '<div class="mk-tw"><table class="mk-t rs"><thead><tr><th>編號</th><th>材料名稱</th><th class="n">剩餘長度（cm）</th><th class="n">剩餘才數</th><th>備註</th><th>最後更新</th><th></th></tr></thead><tbody>';
+      rs.forEach(r => {
+        const m = matOf(r.materialId);
+        h += '<tr' + (m.active ? '' : ' class="mk-off"') + '>' +
+          '<td data-l="編號" class="mk-code">' + (m.code ? esc(m.code) : '—') + '</td>' +
+          '<td data-l="材料名稱" class="w">' + esc(m.name) + (m.active ? '' : '<span class="mk-tag">停用</span>') + '</td>' +
+          '<td data-l="剩餘長度" class="n">' + fmtLen(r.length) + '</td>' +
+          '<td data-l="剩餘才數" class="n">' + fmt(r.cai) + '</td>' +
+          '<td data-l="備註" class="w">' + (r.note ? esc(r.note) : '—') + '</td>' +
+          '<td data-l="最後更新" class="mk-when">' + esc(String(r.updatedAt || '').slice(0, 16)) + (r.who ? '<br><span>' + esc(r.who) + '</span>' : '') + '</td>' +
+          '<td class="mk-ops w"><button type="button" class="mk-b" data-a="edit" data-id="' + esc(r.id) + '">修改</button>' +
+          '<button type="button" class="mk-b d" data-a="use" data-id="' + esc(r.id) + '">用完</button></td></tr>';
+      });
+      h += '</tbody></table></div></div>';
+    });
+    if (!h) h = '<div class="mk-empty">' + (S.q || S.cat ? '沒有符合條件的剩餘材料' : '目前沒有登記任何剩餘材料，按「＋ 新增剩餘材料」開始登記') + '</div>';
+    el.innerHTML = h;
+  }
+  function paintAll() { paintBar(); paintSum(); paintMsg(); paintBody(); }
+
+  /* ════════ 新增／修改剩餘材料 ════════ */
+  function noteList() {
+    const set = new Set(); S.rolls.forEach(r => { if (r.note) set.add(r.note); });
+    return '<datalist id="mk-notes">' + [...set].sort().map(n => '<option value="' + esc(n) + '">').join('') + '</datalist>';
+  }
+  function openAdd(presetCat, presetMat) {
+    if (!S.loaded) { api.toast('資料還沒載入完成', 'err'); return; }
+    const cats = S.cats.filter(c => c.active && matsIn(c.id, true).length);
+    if (!cats.length) { api.toast('還沒有可用的材料選項，請先到「材料選項管理」新增', 'err'); return; }
+    const m = api.openModal({
+      title: '新增剩餘材料', focus: false,
+      html: '<div class="mt-form">' +
+        '<div class="mt-row2"><div class="mt-f"><label>① 類別</label><select class="mt-in" id="mk-f-cat"><option value="">請選類別</option>' +
+        cats.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + '（' + matsIn(c.id, true).length + '）</option>').join('') + '</select></div>' +
+        '<div class="mt-f"><label>② 材料名稱</label><select class="mt-in" id="mk-f-mat" disabled><option value="">請先選類別</option></select></div></div>' +
+        '<div class="mk-info" id="mk-f-info">選好材料後會顯示編號與寬度</div>' +
+        '<div class="mt-row2"><div class="mt-f"><label>③ 剩餘長度（cm）</label><input class="mt-in" id="mk-f-len" type="number" inputmode="decimal" min="0" step="1" placeholder="例如 1200"></div>' +
+        '<div class="mt-f"><label>剩餘才數（自動）</label><div class="mk-info"><span class="mk-cai" id="mk-f-cai">—</span></div></div></div>' +
+        '<div class="mt-row2"><div class="mt-f"><label>備註／放置位置（選填）</label><input class="mt-in" id="mk-f-note" maxlength="60" list="mk-notes" placeholder="例如 GS5500機台後">' + noteList() + '</div>' +
+        '<div class="mt-f"><label>登記人（選填，會記住）</label><input class="mt-in" id="mk-f-who" maxlength="20" value="' + esc(ls.get(K_WHO) || '') + '"></div></div>' +
+        '<div class="mt-err" id="mk-f-err"></div>' +
+        '<div class="mt-mf"><button type="button" class="mk-link" id="mk-f-opt">找不到材料？到選項管理新增</button>' +
+        '<button class="btn btn-ghost" type="button" data-mclose>取消</button>' +
+        '<button class="btn btn-ghost" type="button" id="mk-f-more">儲存並再新增</button>' +
+        '<button class="btn btn-primary" type="button" id="mk-f-ok">儲存</button></div></div>'
+    });
+    const sc = m.q('#mk-f-cat'), sm = m.q('#mk-f-mat'), il = m.q('#mk-f-len'), info = m.q('#mk-f-info'), out = m.q('#mk-f-cai'), err = m.q('#mk-f-err');
+    const fillMats = keep => {
+      const list = sc.value ? matsIn(sc.value, true) : [];
+      sm.disabled = !list.length;
+      sm.innerHTML = '<option value="">' + (sc.value ? '請選材料（' + list.length + ' 種）' : '請先選類別') + '</option>' +
+        list.map(x => '<option value="' + esc(x.id) + '"' + (x.id === keep ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('');
+      paintInfo();
+    };
+    const paintInfo = () => {
+      const x = matOf(sm.value);
+      info.textContent = x ? '編號 ' + (x.code || '—') + '・寬 ' + fmtLen(x.width) + ' cm' + (x.rollLength ? '・原捲 ' + fmtLen(x.rollLength) + ' cm' : '') : '選好材料後會顯示編號與寬度';
+      const n = Number(il.value);
+      out.textContent = x && il.value !== '' && n > 0 ? fmt(cai(x.width, n)) + ' 才' : '—';
+    };
+    sc.onchange = () => { fillMats(''); if (!sm.disabled) sm.focus(); };
+    sm.onchange = () => { paintInfo(); if (sm.value) il.focus(); };
+    il.oninput = paintInfo;
+    if (presetCat && cats.some(c => c.id === presetCat)) { sc.value = presetCat; fillMats(presetMat || ''); }
+    setTimeout(() => { (sc.value ? (sm.value ? il : sm) : sc).focus(); }, 30);
+    m.q('#mk-f-opt').onclick = () => { m.close(); openMgr(); };
+    let busy = false;
+    const submit = async more => {
+      if (busy) return;
+      err.style.display = 'none';
+      const fail = t => { err.textContent = t; err.style.display = 'block'; };
+      if (!sc.value) return fail('請先選類別');
+      if (!sm.value) return fail('請選材料名稱');
+      const n = Number(il.value);
+      if (il.value === '' || !isFinite(n) || n <= 0) { il.focus(); return fail('請填剩餘長度（大於 0 的數字，單位 cm）'); }
+      const who = m.q('#mk-f-who').value.trim(); ls.set(K_WHO, who);
+      busy = true; m.qa('.btn').forEach(b => { b.disabled = true; });
+      const res = await call('rollAdd', { materialId: sm.value, length: n, note: m.q('#mk-f-note').value, who, nonce: nonce() });
+      busy = false; m.qa('.btn').forEach(b => { b.disabled = false; });
+      if (!res || !res.ok) return fail(errText(res));
+      const x = matOf(sm.value);
+      api.toast('已新增：' + (x ? x.name : '') + ' ' + fmtLen(n) + ' cm');
+      load();
+      if (more) { il.value = ''; m.q('#mk-f-note').value = ''; paintInfo(); il.focus(); }
+      else m.close();
+    };
+    m.q('#mk-f-ok').onclick = () => submit(false);
+    m.q('#mk-f-more').onclick = () => submit(true);
+    il.addEventListener('keydown', e => { if (e.key === 'Enter') submit(false); });
+  }
+
+  function openEdit(id) {
+    const r = rollOf(id), x = r && matOf(r.materialId); if (!r || !x) return;
+    const c = catOf(x.categoryId);
+    const m = api.openModal({
+      title: '修改剩餘材料',
+      html: '<div class="mt-form"><div class="mk-info">' + esc((c ? c.name + '／' : '') + x.name) + '<br>編號 ' + esc(x.code || '—') + '・寬 ' + fmtLen(x.width) + ' cm</div>' +
+        '<div class="mt-row2"><div class="mt-f"><label>剩餘長度（cm）</label><input class="mt-in" id="mk-e-len" type="number" inputmode="decimal" min="0" value="' + esc(r.length) + '"></div>' +
+        '<div class="mt-f"><label>剩餘才數（自動）</label><div class="mk-info"><span class="mk-cai" id="mk-e-cai"></span></div></div></div>' +
+        '<div class="mt-f"><label>備註／放置位置</label><input class="mt-in" id="mk-e-note" maxlength="60" list="mk-notes" value="' + esc(r.note) + '">' + noteList() + '</div>' +
+        '<div class="mt-err" id="mk-e-err"></div>' +
+        '<div class="mt-mf"><button class="btn btn-ghost mt-del" type="button" id="mk-e-use">標記用完</button><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-e-ok">儲存</button></div></div>'
+    });
+    const il = m.q('#mk-e-len'), out = m.q('#mk-e-cai'), err = m.q('#mk-e-err');
+    const pc = () => { const n = Number(il.value); out.textContent = il.value !== '' && n > 0 ? fmt(cai(x.width, n)) + ' 才' : '—'; };
+    il.oninput = pc; pc();
+    m.q('#mk-e-use').onclick = () => { m.close(); confirmUse(id); };
+    m.q('#mk-e-ok').onclick = async () => {
+      const n = Number(il.value);
+      if (il.value === '' || !isFinite(n) || n <= 0) { err.textContent = '請填剩餘長度（大於 0 的數字）'; err.style.display = 'block'; return; }
+      m.qa('.btn').forEach(b => { b.disabled = true; });
+      const res = await call('rollUpdate', { id, length: n, note: m.q('#mk-e-note').value, who: ls.get(K_WHO) || '' });
+      m.qa('.btn').forEach(b => { b.disabled = false; });
+      if (!res || !res.ok) { err.textContent = errText(res); err.style.display = 'block'; return; }
+      api.toast('已更新'); m.close(); load();
+    };
+  }
+
+  function confirmUse(id) {
+    const r = rollOf(id), x = r && matOf(r.materialId); if (!r || !x) return;
+    const m = api.openModal({
+      title: '標記用完',
+      html: '<div class="mt-form"><p>確定「' + esc(x.name) + '」這卷（剩 ' + fmtLen(r.length) + ' cm）已經用完？</p>' +
+        '<p class="mt-hint">標記後不會再出現在清單上，後端試算表仍保留紀錄。</p><div class="mt-err" id="mk-u-err"></div>' +
+        '<div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-u-ok">確定用完</button></div></div>'
+    });
+    m.q('#mk-u-ok').onclick = async () => {
+      m.qa('.btn').forEach(b => { b.disabled = true; });
+      const res = await call('rollUse', { id, who: ls.get(K_WHO) || '' });
+      if (!res || !res.ok) { m.qa('.btn').forEach(b => { b.disabled = false; }); const e = m.q('#mk-u-err'); e.textContent = errText(res); e.style.display = 'block'; return; }
+      api.toast('已標記用完'); m.close(); load();
+    };
+  }
+
+  /* ════════ 材料選項管理（主管） ════════ */
+  function askPw() {
+    return new Promise(resolve => {
+      let done = false;
+      const m = api.openModal({
+        title: '材料選項管理：請輸入主管密碼',
+        html: '<div class="mt-form"><p class="mt-hint">增加／修改類別與材料需要主管密碼' + (MOCK ? '（模擬模式 mgr123）' : '') + '。密碼只記到關閉瀏覽器分頁為止。</p>' +
+          '<div class="mt-f"><label>主管密碼</label><input class="mt-in" id="mk-pw-in" type="password" autocomplete="off"></div><div class="mt-err" id="mk-pw-err"></div>' +
+          '<div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-pw-ok">確定</button></div></div>',
+        onClose() { if (!done) { done = true; resolve(false); } }
+      });
+      const go = async () => {
+        const v = m.q('#mk-pw-in').value; if (!v) return;
+        const res = await call('mgrCheck', { pw: v });
+        if (!res || !res.ok) { const e = m.q('#mk-pw-err'); e.textContent = errText(res); e.style.display = 'block'; return; }
+        ss.set(K_PW, v); done = true; resolve(true); m.close();
+      };
+      m.q('#mk-pw-ok').onclick = go;
+      m.q('#mk-pw-in').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    });
+  }
+  async function openMgr() {
+    if (!S.loaded) { api.toast('資料還沒載入完成', 'err'); return; }
+    if (!ss.get(K_PW) && !(await askPw())) return;
+    mgrModal = api.openModal({ title: '材料選項管理', wide: true, focus: false, html: '<div id="mk-mg-wrap"></div>', onClose() { mgrModal = null; } });
+    mgrModal.body.addEventListener('click', onMgrClick);
+    paintMgr();
+  }
+  function paintMgr() {
+    const w = mgrModal && mgrModal.q('#mk-mg-wrap'); if (!w) return;
+    let h = '<div class="mt-mf" style="justify-content:space-between;margin:0 0 10px"><span class="mt-hint">停用的類別／材料不會出現在新增下拉選單，已登記的剩餘照常顯示。</span>' +
+      '<button type="button" class="btn btn-primary" data-m="catNew">＋ 新增類別</button></div><div class="mk-mg">';
+    S.cats.forEach(c => {
+      const ms = matsIn(c.id, false);
+      h += '<div class="mk-cc' + (c.active ? '' : ' mk-off') + '"><div class="mk-ch"><span class="mk-cn">' + esc(c.name) + (c.active ? '' : '<span class="mk-tag">停用</span>') + '</span>' +
+        '<span class="mk-cs">' + ms.filter(x => x.active).length + ' 種材料</span>' +
+        '<span class="mk-ops" style="margin-left:auto">' +
+        (c.active ? '<button type="button" class="mk-b p" data-m="matNew" data-id="' + esc(c.id) + '">＋ 材料</button>' : '') +
+        '<button type="button" class="mk-b" data-m="catEdit" data-id="' + esc(c.id) + '">改名</button>' +
+        '<button type="button" class="mk-b' + (c.active ? ' d' : '') + '" data-m="catTog" data-id="' + esc(c.id) + '">' + (c.active ? '停用' : '啟用') + '</button></span></div>';
+      if (ms.length) {
+        h += '<div class="mk-tw"><table class="mk-t"><thead><tr><th>材料名稱</th><th>編號</th><th class="n">寬度 cm</th><th class="n">原捲 cm</th><th></th></tr></thead><tbody>' +
+          ms.map(x => '<tr' + (x.active ? '' : ' class="mk-off"') + '><td>' + esc(x.name) + (x.active ? '' : '<span class="mk-tag">停用</span>') + '</td>' +
+            '<td class="mk-code">' + esc(x.code || '—') + '</td><td class="n">' + fmtLen(x.width) + '</td><td class="n">' + (x.rollLength ? fmtLen(x.rollLength) : '—') + '</td>' +
+            '<td><span class="mk-ops"><button type="button" class="mk-b" data-m="matEdit" data-id="' + esc(x.id) + '">修改</button>' +
+            '<button type="button" class="mk-b' + (x.active ? ' d' : '') + '" data-m="matTog" data-id="' + esc(x.id) + '">' + (x.active ? '停用' : '啟用') + '</button></span></td></tr>').join('') +
+          '</tbody></table></div>';
+      } else h += '<div class="mk-empty" style="border:0">還沒有材料</div>';
+      h += '</div>';
+    });
+    w.innerHTML = h + '</div>';
+  }
+  async function mgrCall(action, params) {
+    const res = await call(action, Object.assign({ pw: ss.get(K_PW) || '' }, params));
+    if (res && res.errCode === 'AUTH') {
+      if (mgrModal) mgrModal.close();
+      api.toast('主管密碼已失效，請重新輸入', 'err');
+    }
+    return res;
+  }
+  function onMgrClick(e) {
+    const b = e.target.closest('[data-m]'); if (!b) return;
+    const id = b.dataset.id;
+    switch (b.dataset.m) {
+      case 'catNew': catForm(null); break;
+      case 'catEdit': catForm(catOf(id)); break;
+      case 'catTog': { const c = catOf(id); if (c) toggle('catSave', { id: c.id, name: c.name, active: !c.active }, c.name); break; }
+      case 'matNew': matForm(null, id); break;
+      case 'matEdit': matForm(matOf(id)); break;
+      case 'matTog': { const x = matOf(id); if (x) toggle('matSave', { id: x.id, categoryId: x.categoryId, name: x.name, matCode: x.code, width: x.width, rollLength: x.rollLength, active: !x.active }, x.name); break; }
+    }
+  }
+  async function toggle(action, params, name) {
+    const res = await mgrCall(action, params);
+    if (!res || !res.ok) { if (res && res.errCode !== 'AUTH') api.toast(errText(res), 'err'); return; }
+    api.toast((params.active ? '已啟用：' : '已停用：') + name); load();
+  }
+  function catForm(c) {
+    const m = api.openModal({
+      title: c ? '類別改名' : '新增類別',
+      html: '<div class="mt-form"><div class="mt-f"><label>類別名稱</label><input class="mt-in" id="mk-c-name" maxlength="60" value="' + esc(c ? c.name : '') + '" placeholder="例如 壁紙"></div>' +
+        '<div class="mt-err" id="mk-c-err"></div><div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-c-ok">儲存</button></div></div>'
+    });
+    const go = async () => {
+      const name = m.q('#mk-c-name').value.trim(), err = m.q('#mk-c-err');
+      if (!name) { err.textContent = '請填類別名稱'; err.style.display = 'block'; return; }
+      m.qa('.btn').forEach(x => { x.disabled = true; });
+      const res = await mgrCall('catSave', c ? { id: c.id, name } : { name });
+      m.qa('.btn').forEach(x => { x.disabled = false; });
+      if (!res || !res.ok) { if (res && res.errCode === 'AUTH') { m.close(); return; } err.textContent = errText(res); err.style.display = 'block'; return; }
+      api.toast(c ? '已改名：' + name : '已新增類別：' + name); m.close(); load();
+    };
+    m.q('#mk-c-ok').onclick = go;
+    m.q('#mk-c-name').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  }
+  function matForm(x, presetCat) {
+    const cid = x ? x.categoryId : presetCat;
+    const cats = S.cats.filter(c => c.active || c.id === cid);
+    const m = api.openModal({
+      title: x ? '修改材料' : '新增材料',
+      html: '<div class="mt-form">' +
+        '<div class="mt-f"><label>類別</label><select class="mt-in" id="mk-m-cat">' + cats.map(c => '<option value="' + esc(c.id) + '"' + (c.id === cid ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') + '</select></div>' +
+        '<div class="mt-f"><label>材料名稱</label><input class="mt-in" id="mk-m-name" maxlength="60" value="' + esc(x ? x.name : '') + '" placeholder="例如 同創-油性帆布250公分x70M"></div>' +
+        '<div class="mt-row3"><div class="mt-f"><label>編號（選填）</label><input class="mt-in" id="mk-m-code" maxlength="30" value="' + esc(x ? x.code : '') + '"></div>' +
+        '<div class="mt-f"><label>寬度（cm）</label><input class="mt-in" id="mk-m-w" type="number" inputmode="decimal" min="0" value="' + esc(x ? x.width : '') + '"></div>' +
+        '<div class="mt-f"><label>原捲長度（cm，選填）</label><input class="mt-in" id="mk-m-l" type="number" inputmode="decimal" min="0" value="' + esc(x && x.rollLength ? x.rollLength : '') + '"></div></div>' +
+        '<p class="mt-hint">才數＝寬度 × 剩餘長度 ÷ 900。' + (x ? '改寬度會連同這個材料目前所有剩餘的才數一起重算。' : '') + '</p>' +
+        '<div class="mt-err" id="mk-m-err"></div><div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>取消</button><button class="btn btn-primary" type="button" id="mk-m-ok">儲存</button></div></div>'
+    });
+    setTimeout(() => m.q('#mk-m-name').focus(), 30);
+    m.q('#mk-m-ok').onclick = async () => {
+      const err = m.q('#mk-m-err'), fail = t => { err.textContent = t; err.style.display = 'block'; };
+      const name = m.q('#mk-m-name').value.trim(), w = m.q('#mk-m-w').value, l = m.q('#mk-m-l').value;
+      if (!name) return fail('請填材料名稱');
+      if (w === '' || !(Number(w) > 0)) return fail('請填寬度（大於 0 的數字，單位 cm）');
+      if (l !== '' && !(Number(l) > 0)) return fail('原捲長度要大於 0，或留空');
+      const p = { categoryId: m.q('#mk-m-cat').value, name, matCode: m.q('#mk-m-code').value.trim(), width: Number(w), rollLength: l === '' ? '' : Number(l) };
+      if (x) p.id = x.id;
+      m.qa('.btn').forEach(b => { b.disabled = true; });
+      const res = await mgrCall('matSave', p);
+      m.qa('.btn').forEach(b => { b.disabled = false; });
+      if (!res || !res.ok) { if (res && res.errCode === 'AUTH') { m.close(); return; } return fail(errText(res)); }
+      api.toast((x ? '已修改材料：' : '已新增材料：') + name); m.close(); load();
+    };
+  }
+
+  /* ════════ 匯出 Excel ════════ */
+  function exportXlsx() {
+    if (!S.loaded) return;
+    if (typeof XLSX === 'undefined') { api.toast('Excel 元件載入失敗，請重新整理後再試', 'err'); return; }
+    const list = sortRolls(visibleRolls());
+    if (!list.length) { api.toast('目前沒有可匯出的資料', 'err'); return; }
+    const head = ['分類', '編號', '材料名稱', '剩餘長度(cm)', '剩餘才數', '備註', '登記人', '更新時間'];
+    const order = {}; S.cats.forEach((c, i) => { order[c.id] = i; });
+    const rows = list.slice().sort((a, b) => order[matOf(a.materialId).categoryId] - order[matOf(b.materialId).categoryId]).map(r => {
+      const m = matOf(r.materialId), c = catOf(m.categoryId);
+      return [c ? c.name : '', m.code, m.name, r.length, r.cai, r.note, r.who, r.updatedAt];
+    });
+    const total = rows.reduce((s, r) => s + r[4], 0);
+    const ws = XLSX.utils.aoa_to_sheet([head].concat(rows, [['合計', '', rows.length + ' 卷', '', Math.round(total * 100) / 100, '', '', '']]));
+    ws['!cols'] = [10, 16, 38, 12, 12, 18, 10, 18].map(w => ({ wch: w }));
+    const sum = {}; rows.forEach(r => { sum[r[0]] = sum[r[0]] || [0, 0]; sum[r[0]][0]++; sum[r[0]][1] += r[4]; });
+    const ws2 = XLSX.utils.aoa_to_sheet([['分類', '卷數', '剩餘才數']].concat(Object.keys(sum).map(k => [k, sum[k][0], Math.round(sum[k][1] * 100) / 100])));
+    ws2['!cols'] = [{ wch: 14 }, { wch: 8 }, { wch: 12 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '剩餘明細');
+    XLSX.utils.book_append_sheet(wb, ws2, '類別小計');
+    XLSX.writeFile(wb, '1F耗材剩餘_' + today() + '.xlsx');
+  }
+
+  /* ════════ 每月盤點表（後端每月 1 號 09:00 自動存上個月；這裡只負責看與匯出） ════════ */
+  const ymText = m => { const p = String(m).split('-'); return p[0] + ' 年 ' + Number(p[1]) + ' 月'; };
+  async function openSnaps() {
+    const m = api.openModal({ title: '每月盤點表', wide: true, focus: false, html: '<div id="mk-sn-wrap"><div class="mk-empty">讀取中…</div></div>' });
+    const paint = async () => {
+      const res = await call('snapList');
+      const w = m.q('#mk-sn-wrap'); if (!w) return;
+      if (!res || !res.ok) { w.innerHTML = '<div class="mt-err" style="display:block">' + esc(errText(res)) + '</div>'; return; }
+      const list = res.snapshots || [];
+      w.innerHTML = '<p class="mt-hint">每月 1 號 09:00 系統自動把當下的剩餘材料存成「上個月」的盤點表（Google 排程可能延後到 10 點前）。存好的盤點表不會再變動。</p>' +
+        (MOCK ? '<div class="mt-mf" style="justify-content:flex-start"><button type="button" class="mk-b" data-s="mock">模擬：現在就執行每月自動存檔</button></div>' : '') +
+        (list.length ? '<div class="mk-tw"><table class="mk-t"><thead><tr><th>盤點月份</th><th>存檔時間</th><th class="n">卷數</th><th class="n">總才數</th><th></th></tr></thead><tbody>' +
+          list.map(x => '<tr><td><b>' + esc(ymText(x.month)) + '</b></td><td>' + esc(String(x.savedAt).slice(0, 16)) + (x.how === '手動' ? '（手動補存）' : '') + '</td>' +
+            '<td class="n">' + x.count + '</td><td class="n">' + fmt(x.cai) + '</td>' +
+            '<td><span class="mk-ops"><button type="button" class="mk-b p" data-s="view" data-m="' + esc(x.month) + '">檢視</button>' +
+            '<button type="button" class="mk-b" data-s="exp" data-m="' + esc(x.month) + '">匯出 Excel</button></span></td></tr>').join('') + '</tbody></table></div>'
+          : '<div class="mk-empty">還沒有盤點表。第一份會在下個月 1 號 09:00 自動產生。</div>');
+    };
+    m.body.addEventListener('click', async e => {
+      const b = e.target.closest('[data-s]'); if (!b || b.disabled) return;
+      if (b.dataset.s === 'mock') { b.disabled = true; const r = await call('mockSnap'); if (!r || !r.ok) api.toast(errText(r), 'err'); else api.toast('已存 ' + ymText(r.month) + ' 盤點表'); paint(); return; }
+      b.disabled = true;
+      const res = await call('snapGet', { month: b.dataset.m });
+      b.disabled = false;
+      if (!res || !res.ok) { api.toast(errText(res), 'err'); return; }
+      if (b.dataset.s === 'view') viewSnap(res); else exportSnap(res);
+    });
+    paint();
+  }
+  function snapGroups(rows) {
+    const g = []; rows.forEach(r => { let x = g[g.length - 1]; if (!x || x.cat !== r.cat) { x = { cat: r.cat, rows: [] }; g.push(x); } x.rows.push(r); });
+    return g;
+  }
+  function viewSnap(res) {
+    const total = res.rows.reduce((t, r) => t + r.cai, 0);
+    let h = '<div class="mk-info" style="margin-bottom:10px">存檔時間 ' + esc(String(res.savedAt).slice(0, 16)) + '・共 ' + res.rows.length + ' 卷・' + fmt(total) + ' 才</div>' +
+      '<div class="mk-mg"><div class="mk-tw"><table class="mk-t"><thead><tr><th>分類</th><th>編號</th><th>材料名稱</th><th class="n">剩餘長度（cm）</th><th class="n">剩餘才數</th><th>備註</th></tr></thead><tbody>';
+    snapGroups(res.rows).forEach(gp => {
+      gp.rows.forEach(r => { h += '<tr><td>' + esc(r.cat) + '</td><td class="mk-code">' + esc(r.code || '—') + '</td><td>' + esc(r.name) + '</td><td class="n">' + fmtLen(r.length) + '</td><td class="n">' + fmt(r.cai) + '</td><td>' + (r.note ? esc(r.note) : '—') + '</td></tr>'; });
+      h += '<tr class="mk-sub"><td colspan="3">' + esc(gp.cat) + ' 小計 ' + gp.rows.length + ' 卷</td><td></td><td class="n">' + fmt(gp.rows.reduce((t, r) => t + r.cai, 0)) + '</td><td></td></tr>';
+    });
+    h += '</tbody></table></div></div><div class="mt-mf"><button class="btn btn-ghost" type="button" data-mclose>關閉</button><button class="btn btn-primary" type="button" id="mk-sv-exp">⬇ 匯出 Excel</button></div>';
+    const m = api.openModal({ title: ymText(res.month) + ' 盤點表', wide: true, focus: false, html: h });
+    m.q('#mk-sv-exp').onclick = () => exportSnap(res);
+  }
+  function exportSnap(res) {
+    if (typeof XLSX === 'undefined') { api.toast('Excel 元件載入失敗，請重新整理後再試', 'err'); return; }
+    const head = ['分類', '編號', '材料名稱', '寬度(cm)', '剩餘長度(cm)', '剩餘才數', '備註', '登記人', '最後更新'];
+    const rows = res.rows.map(r => [r.cat, r.code, r.name, r.width, r.length, r.cai, r.note, r.who, r.updatedAt]);
+    const total = Math.round(res.rows.reduce((t, r) => t + r.cai, 0) * 100) / 100;
+    const ws = XLSX.utils.aoa_to_sheet([[ymText(res.month) + ' 1F 耗材盤點表（存檔 ' + String(res.savedAt).slice(0, 16) + '）'], head].concat(rows, [['合計', '', rows.length + ' 卷', '', '', total, '', '', '']]));
+    ws['!cols'] = [10, 16, 38, 9, 12, 11, 18, 10, 18].map(w => ({ wch: w }));
+    const ws2 = XLSX.utils.aoa_to_sheet([['分類', '卷數', '剩餘才數']].concat(snapGroups(res.rows).map(g => [g.cat, g.rows.length, Math.round(g.rows.reduce((t, r) => t + r.cai, 0) * 100) / 100]), [['合計', rows.length, total]]));
+    ws2['!cols'] = [{ wch: 14 }, { wch: 8 }, { wch: 12 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, '盤點明細');
+    XLSX.utils.book_append_sheet(wb, ws2, '類別小計');
+    XLSX.writeFile(wb, '1F耗材盤點_' + res.month + '.xlsx');
+  }
+
+  /* ════════ 事件 ════════ */
+  function onClick(e) {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    switch (b.dataset.a) {
+      case 'add': openAdd(b.dataset.cat || S.cat); break;
+      case 'edit': openEdit(b.dataset.id); break;
+      case 'use': confirmUse(b.dataset.id); break;
+      case 'mgr': openMgr(); break;
+      case 'exp': exportXlsx(); break;
+      case 'snap': openSnaps(); break;
+      case 'reload': load(); break;
+    }
+  }
+  function init() {
+    const p = $('panel-matl'); if (!p) return;
+    p.addEventListener('click', onClick);
+    p.addEventListener('change', e => { if (e.target.id === 'mk-cat') { S.cat = e.target.value; paintSum(); paintBody(); } });
+    p.addEventListener('input', e => { if (e.target.id === 'mk-q') { S.q = e.target.value; paintSum(); paintBody(); } });
+    paintAll();
+    const sw = window.switchTool;
+    window.switchTool = function (id) {
+      const r = sw.apply(this, arguments);
+      const was = S.active; S.active = (id === 'matl');
+      if (S.active && !was) load();
+      return r;
+    };
+  }
+
+  init();
+  return { init, load, S, __test: { cai, mockApi } };
+})();
+
+/* ── /TOOL K ── */
 
 
 (function initialRoute() {
