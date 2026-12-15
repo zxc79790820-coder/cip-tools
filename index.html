@@ -966,6 +966,10 @@ body { background: #f4f1ec; }
 
 .sc-red { color:#c0392b !important; }
 #sc-error { white-space:pre-line; }
+.sc-issue { border:1px solid var(--cip-orange); border-left-width:5px; background:var(--cip-orange-bg); border-radius:8px;
+  padding:10px 14px; margin:10px 0 14px; font-size:13px; line-height:1.8; color:var(--cip-text); }
+.sc-issue > div + div { margin-top:8px; padding-top:8px; border-top:1px solid var(--cip-border2); }
+.sc-issue .btn { margin-left:8px; vertical-align:middle; }
 .sc-files { margin-top:10px; border:1px solid var(--cip-border); border-radius:8px; background:#fff; overflow:hidden; }
 .sc-f { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:7px 12px; font-size:12px;
   border-bottom:1px solid var(--cip-warm); border-left:3px solid transparent; }
@@ -2278,6 +2282,7 @@ button.mt-chip.ph:hover{background:#cfe5f8}
           <button class="btn btn-primary" id="sc-dl" onclick="SCAN.exportCoded()">⬇ 下載含條碼檔（拿去印貼紙）</button>
           <button class="btn btn-dark" id="sc-go" onclick="SCAN.startCount()">▶ 直接開始清點</button>
         </div>
+        <div class="sc-issue" id="sc-gen-issue" style="display:none"></div>
         <div class="pc-stats-row" id="sc-gen-stats"></div>
         <div class="sc-warn-box" id="sc-gen-warn" style="display:none"></div>
       </div>
@@ -4114,6 +4119,7 @@ const SCAN = (() => {
       });
     } else {
       f.raw = rows;
+      f.sig = sigOf(rows);
       f.items = null;
       if (f.period == null) {
         const m = f.name.match(/(\d{2,4})\s*檔/) || f.name.match(/^(\d{2,4})/);
@@ -4128,6 +4134,8 @@ const SCAN = (() => {
     FILES.forEach(f => { if (f.kind === 'coded' && !f.items.length) e.push(`「${f.name}」的分頁「${f.sheets[f.si].nm}」裡沒有任何條碼資料。`); });
     $('sc-error').style.display = 'none';
 
+    if (!FILES.length) fresh = {};
+    FILES.filter(f => f.kind === 'coded').forEach(learnCoded);
     const raws = FILES.filter(f => f.kind === 'raw');
     if (!raws.includes(act)) act = raws[0] || null;
     $('sc-drop').classList.toggle('loaded', FILES.length > 0);
@@ -4207,26 +4215,127 @@ const SCAN = (() => {
   const ready    = f => f.kind === 'coded' || (okPeriod(f) && okMap(f));
   const codeOf   = (f, n) => f.period + String(f.base + n).padStart(5, '0');
 
-  /* ── 條碼起號 ──
-     條碼＝檔期代號＋5 位流水號。多個檔用同一個檔期代號時，後面的檔接續前面的號碼往下編，
-     否則兩個檔都會有 21100001，掃描時分不出是哪一張。                                  */
-  function assignBase() {
-    const next = {};
-    FILES.filter(f => f.kind === 'raw').forEach(f => {
-      f.base = 0; f.after = [];
-      if (!okPeriod(f)) return;
-      const p = f.period;
-      if (!next[p]) {
-        next[p] = { n: 0, by: [] };
-        FILES.filter(c => c.kind === 'coded').forEach(c => {
-          const max = c.items.reduce((a, o) =>
-            o.code.length === p.length + 5 && o.code.startsWith(p) && /^\d+$/.test(o.code) ? Math.max(a, +o.code.slice(p.length)) : a, 0);
-          if (max) { next[p].n = Math.max(next[p].n, max); next[p].by.push(c); }
-        });
-      }
-      f.base = next[p].n; f.after = [...next[p].by];
-      next[p].n += validRows(f).length; next[p].by.push(f);
+  /* ── 編號紀錄（存在這台電腦的瀏覽器） ──
+     下載過含條碼檔、或匯入過含條碼檔，就記下該檔期編到幾號、各分箱組編到第幾張。
+     之後同檔期追加檔案時自動往下接，不會和已經印好的貼紙撞號。
+     每筆：{ p:檔期, name, sig:內容指紋, n:張數, from:起號, g:{ 分箱組:[前面已有幾張, 本檔幾張, 分母] }, t:時間 } */
+  const LOG_KEY = 'cipScanIssued';
+  let fresh = {};                                   // 使用者指定「不接續、重新編」的檔期
+  const loadLog = () => {
+    let a = null;
+    try { a = JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) {}
+    const old = Date.now() - 365 * 864e5;           // 一年前的不再參考，檔期代號可能已經重新輪用
+    return Array.isArray(a) ? a.filter(e => e && e.p && e.n > 0 && e.g && Date.parse(e.t) > old) : [];
+  };
+  const saveLog = a => {
+    try { localStorage.setItem(LOG_KEY, JSON.stringify(a)); }
+    catch (e) { showErr('這次的條碼編到幾號沒有記錄成功（瀏覽器儲存空間不足或被停用）。下次追加同檔期的檔案時，請先匯入這次下載的「-含條碼」檔再一起編號。'); }
+  };
+  const endOf = e => e.from + e.n - 1;
+  const sigOf = rows => {                           // 內容指紋：判斷是不是同一個檔重新下載
+    const t = JSON.stringify(rows); let a = 5381, b = 52711;
+    for (let k = 0; k < t.length; k++) { const c = t.charCodeAt(k); a = (a * 33) ^ c; b = (b * 31) ^ c; a |= 0; b |= 0; }
+    return (a >>> 0).toString(36) + (b >>> 0).toString(36) + t.length.toString(36);
+  };
+  // 含條碼檔裡，各檔期用到的號碼範圍與各分箱組編到第幾張
+  function codedUse(f) {
+    const u = {};
+    f.items.forEach(o => {
+      if (!/^\d{6,9}$/.test(o.code)) return;
+      const p = o.code.slice(0, -5), no = +o.code.slice(-5), m = o.serial.match(/(\d+)\s*\/\s*(\d+)\s*$/);
+      const x = u[p] || (u[p] = { from: no, to: no, g: {} });
+      x.from = Math.min(x.from, no); x.to = Math.max(x.to, no);
+      if (m) x.g[o.grp] = Math.max(x.g[o.grp] || 0, +m[1]);
     });
+    return u;
+  }
+  function learnCoded(f) {
+    const log = loadLog(); let add = false;
+    Object.entries(codedUse(f)).forEach(([p, x]) => {
+      if (log.some(e => e.p === p && e.from <= x.from && endOf(e) >= x.to)) return;
+      const g = {}; Object.keys(x.g).forEach(k => { g[k] = [0, x.g[k], x.g[k]]; });
+      log.push({ p, name: f.name, sig: '', n: x.to - x.from + 1, from: x.from, g, t: new Date().toISOString() });
+      add = true;
+    });
+    if (add) saveLog(log);
+  }
+  function record(f) {
+    const g = {}; Object.keys(f.cnt).forEach(k => { g[k] = [f.gb[k], f.cnt[k], f.gt[k]]; });
+    const e = { p: f.period, name: f.name, sig: f.sig, n: validRows(f).length, from: f.base + 1, g, t: new Date().toISOString() };
+    if (e.n) saveLog([...loadLog().filter(x => !(x.p === e.p && x.from === e.from && x.n === e.n)), e]);
+  }
+
+  /* ── 條碼起號與分箱組流水號起號 ──
+     條碼＝檔期代號＋5 位流水號。同一個檔期代號的檔接續往下編，否則兩個檔都會有 21100001，
+     掃描時分不出是哪一張。貼紙上給人看的「分箱組 001/030」也一併接續。
+     接續的依據：已匯入的含條碼檔 ＋ 這台電腦的編號紀錄 ＋ 同時匯入的其他原始檔。
+     同一個檔（檔名與內容都相同）重新下載時，沿用第一次的號碼，補印才對得上。        */
+  function assignBase() {
+    const log = loadLog(), by = {};
+    FILES.filter(f => f.kind === 'raw').forEach(f => {
+      Object.assign(f, { base: 0, after: [], led: [], hit: null, gb: {}, gt: {}, cnt: {} });
+      validRows(f).forEach(r => { const g = grpOf(r, f.map); f.cnt[g] = (f.cnt[g] || 0) + 1; });
+      Object.keys(f.cnt).forEach(g => { f.gb[g] = 0; f.gt[g] = f.cnt[g]; });
+      if (okPeriod(f)) (by[f.period] = by[f.period] || []).push(f);
+    });
+    Object.keys(by).forEach(p => {
+      const coded = FILES.filter(c => c.kind === 'coded').map(c => ({ c, x: codedUse(c)[p] })).filter(o => o.x);
+      let led = fresh[p] ? [] : log.filter(e => e.p === p), top = 0;
+      const gm = {}, up = (g, n) => { gm[g] = Math.max(gm[g] || 0, n); };
+      const used = coded.map(o => [o.x.from, o.x.to]);
+      coded.forEach(o => { top = Math.max(top, o.x.to); Object.keys(o.x.g).forEach(g => up(g, o.x.g[g])); });
+
+      by[p].forEach(f => {
+        const n = validRows(f).length;
+        const e = led.find(x => x.sig && x.sig === f.sig && x.name === f.name && x.n === n &&
+                                !used.some(([a, b]) => x.from <= b && endOf(x) >= a));
+        if (!e) return;
+        used.push([e.from, endOf(e)]);
+        f.hit = e; f.base = e.from - 1; top = Math.max(top, endOf(e));
+        const ks = Object.keys(f.cnt);
+        f.same = ks.length === Object.keys(e.g).length && ks.every(g => e.g[g] && e.g[g][1] === f.cnt[g]);
+        if (f.same) ks.forEach(g => { f.gb[g] = e.g[g][0]; f.gt[g] = e.g[g][2]; up(g, f.gb[g] + f.cnt[g]); });
+      });
+      const hits = by[p].map(f => f.hit);
+      led = led.filter(e => !hits.includes(e));
+      led.forEach(e => { top = Math.max(top, endOf(e)); Object.keys(e.g).forEach(g => up(g, e.g[g][0] + e.g[g][1])); });
+      // 紀錄裡的檔如果已經匯入在畫面上，就不用再另外提醒
+      const unseen = led.filter(e => !coded.some(o => o.x.from <= e.from && o.x.to >= endOf(e)));
+
+      const before = [...coded.map(o => o.c), ...by[p].filter(f => f.hit)];
+      by[p].filter(f => !f.hit).forEach(f => {
+        f.base = top; f.after = [...before]; f.led = unseen;
+        top += validRows(f).length; before.push(f);
+      });
+      const rest = by[p].filter(f => !(f.hit && f.same));
+      rest.forEach(f => Object.keys(f.cnt).forEach(g => { f.gb[g] = gm[g] || 0; gm[g] = f.gb[g] + f.cnt[g]; }));
+      rest.forEach(f => Object.keys(f.cnt).forEach(g => { f.gt[g] = gm[g]; }));
+    });
+  }
+
+  /* ── 編號提醒（接續／沿用／重新編） ── */
+  const dayOf = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
+  function renderIssue() {
+    const raws = FILES.filter(f => f.kind === 'raw' && okPeriod(f)), out = [];
+    const btn = (p, on, txt) => `<button type="button" class="btn btn-ghost sc-f-btn" data-fresh="${esc(p)}" data-on="${on}">${txt}</button>`;
+    [...new Set(raws.map(f => f.period))].forEach(p => {
+      const fs = raws.filter(f => f.period === p);
+      if (fresh[p]) {
+        out.push(`<b>${esc(p)} 檔期改為重新編號</b>，這次從 <b>${codeOf(fs[0], 1)}</b> 開始。先前印過的 ${esc(p)} 檔期貼紙<b>必須作廢</b>，否則會有兩張貼紙同一個號碼。${btn(p, '', '改回接續編號')}`);
+        return;
+      }
+      const nw = fs.find(f => f.led.length), led = nw ? nw.led : [];
+      if (led.length) {
+        const max = led.reduce((a, e) => endOf(e) > endOf(a) ? e : a);
+        out.push(`<b>${esc(p)} 檔期之前已經編到 ${esc(p)}${String(endOf(max)).padStart(5, '0')}</b>（${led.map(e => `${esc(e.name)}，${dayOf(e.t)}`).join('；')}）。` +
+          `這次自動從 <b>${codeOf(nw, 1)}</b> 接著編，分箱組的流水號也往下接，不會和已經印好的貼紙重複。` +
+          (led.some(e => e.name === nw.name) ? `<br><b>這個檔和之前下載過的檔同名、但內容不同</b>：請確認裡面只有追加的部分，已經印過的不要再印一次。` : '') +
+          btn(p, '1', '不接續，重新編號'));
+      }
+      fs.filter(f => f.hit).forEach(f => out.push(`「${esc(f.name)}」${dayOf(f.hit.t)} 已經下載過，<b>沿用原本的條碼 ${codeOf(f, 1)}～${codeOf(f, f.hit.n)}</b>，補印的貼紙號碼不會變。${led.length ? '' : btn(p, '1', '不沿用，重新編號')}`));
+    });
+    $('sc-gen-issue').style.display = out.length ? 'block' : 'none';
+    $('sc-gen-issue').innerHTML = out.map(t => `<div>🔢 ${t}</div>`).join('');
   }
 
   /* ── 分箱規則 ──
@@ -4240,13 +4349,17 @@ const SCAN = (() => {
     return nm;
   }
 
+  function grpOf(r, MAP) {
+    const area = CLEAN(r[MAP.area]), key = salesKey(r, MAP);
+    return SALES_PAT.test(key) ? key : (area ? '區-' + area : '⚠無業務且無寄送');
+  }
+
   function computeItems(f) {
     const MAP = f.map;
     const items = [], total = {}, seen = {};
     validRows(f).forEach((r, i) => {
       const area = CLEAN(r[MAP.area]);
-      const key  = salesKey(r, MAP);
-      const grp  = SALES_PAT.test(key) ? key : (area ? '區-' + area : '⚠無業務且無寄送');
+      const grp  = grpOf(r, MAP);
       total[grp] = (total[grp] || 0) + 1;
       items.push({ raw: r, grp, idx: i,
         code: codeOf(f, i + 1),
@@ -4257,8 +4370,8 @@ const SCAN = (() => {
     });
     items.forEach(o => {
       seen[o.grp] = (seen[o.grp] || 0) + 1;
-      o.n = seen[o.grp];
-      o.serial = `${o.grp} ${String(o.n).padStart(3,'0')}/${String(total[o.grp]).padStart(3,'0')}`;
+      o.n = (f.gb[o.grp] || 0) + seen[o.grp];
+      o.serial = `${o.grp} ${String(o.n).padStart(3,'0')}/${String(f.gt[o.grp] || total[o.grp]).padStart(3,'0')}`;
     });
     return { items, total };
   }
@@ -4270,6 +4383,7 @@ const SCAN = (() => {
     act.period = String($('sc-period').value).trim();
     assignBase();
     renderFiles();
+    renderIssue();
     const raws = FILES.filter(f => f.kind === 'raw');
     $('sc-gen-for').innerHTML = multi() ? '　' + tag(act) + ' ' + esc(act.name) : '';
     $('sc-code-eg').textContent = okPeriod(act) ? codeOf(act, 1) : '？？？00001';
@@ -4309,7 +4423,7 @@ const SCAN = (() => {
 
     const wait = raws.filter(f => f !== act && !ready(f));
     if (wait.length) warns.push(`還有 <b>${wait.length}</b> 個檔沒設定好（${wait.map(f => tag(f) + ' ' + esc(f.name)).join('、')}），請按上面清單的「設定」補完，才能下載或開始清點。`);
-    raws.filter(f => f.base && okPeriod(f)).forEach(f => warns.push(`${tag(f)} ${esc(f.name)} 和 ${f.after.map(a => tag(a) + ' ' + esc(a.name)).join('、')} 用同一個檔期代號 <b>${esc(f.period)}</b>，條碼已自動接續，從 <b>${codeOf(f, 1)}</b> 開始編，避免號碼重複。<b>如果這個檔的貼紙之前已經印過</b>，請改匯入當時下載的「-含條碼」檔，否則號碼會對不上。`));
+    raws.filter(f => f.after.length && okPeriod(f)).forEach(f => warns.push(`${tag(f)} ${esc(f.name)} 和 ${f.after.map(a => tag(a) + ' ' + esc(a.name)).join('、')} 用同一個檔期代號 <b>${esc(f.period)}</b>，條碼已自動接續，從 <b>${codeOf(f, 1)}</b> 開始編，避免號碼重複。<b>如果這個檔的貼紙之前已經印過</b>，請改匯入當時下載的「-含條碼」檔，否則號碼會對不上。`));
     if (!okPeriod(act)) warns.push(`<b>請先填「檔期代號」</b>（1～4 位數字），填好才能下載或開始清點。檔名裡有數字時會自動帶入（例 <b>211檔期-…</b>、<b>LS-208檔…</b>），這個檔名沒有數字就要自己填。`);
 
     const vr = validRows(act);
@@ -4353,10 +4467,18 @@ const SCAN = (() => {
     if (!raws.length) return;
     if (!raws.every(okPeriod)) { alert('請先填檔期代號（1～4 位數字）。'); return; }
     assignBase();
+    const redo = raws.map(f => f.period).filter(p => fresh[p]);
+    if (redo.length) {                                     // 重新編號：舊紀錄作廢，改記這一次的
+      saveLog(loadLog().filter(e => !redo.includes(e.p)));
+      redo.forEach(p => { delete fresh[p]; });
+      FILES.filter(f => f.kind === 'coded').forEach(learnCoded);
+    }
     for (let i = 0; i < raws.length; i++) {
       if (i) await new Promise(r => setTimeout(r, 600));   // 連續下載要隔開，瀏覽器才不會吃掉後面的檔
       exportOne(raws[i]);
+      record(raws[i]);
     }
+    renderGen();
   }
   function exportOne(f) {
     const RAW_HEADERS = f.headers;
@@ -4377,7 +4499,7 @@ const SCAN = (() => {
 
     const box = [['分箱組', '件數', '流水號起', '流水號迄']];
     Object.keys(total).sort((a, b) => a.localeCompare(b, 'zh-Hant'))
-      .forEach(g => box.push([g, total[g], '001', String(total[g]).padStart(3, '0')]));
+      .forEach(g => box.push([g, total[g], String(f.gb[g] + 1).padStart(3, '0'), String(f.gb[g] + total[g]).padStart(3, '0')]));
     box.push(['合計', items.length, '', '']);
     const ws3 = XLSX.utils.aoa_to_sheet(box);
     ws3['!cols'] = [{ wch: 22 }, { wch: 10 }, { wch: 12 }, { wch: 12 }];
@@ -4636,6 +4758,13 @@ const SCAN = (() => {
     $('sc-files').addEventListener('change', e => {
       const f = FILES.find(x => x.id === +e.target.dataset.sheet);
       if (f) { useSheet(f, +e.target.value); if (f.kind === 'raw') act = f; refresh(); }
+    });
+    $('sc-gen-issue').addEventListener('click', e => {
+      const b = e.target.closest('[data-fresh]'); if (!b) return;
+      const p = b.dataset.fresh;
+      if (b.dataset.on && !confirm(`確定 ${p} 檔期不沿用先前的編號，重新編？\n\n只有先前那批貼紙全部作廢時才可以這樣做，否則會有兩張貼紙同一個號碼，掃描時分不出來。`)) return;
+      if (b.dataset.on) fresh[p] = true; else delete fresh[p];
+      renderGen();
     });
     $('sc-files').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
