@@ -965,6 +965,25 @@ body { background: #f4f1ec; }
 .sc-file-name  { font-size:12px; color:var(--cip-gold); margin-top:6px; font-weight:600; }
 
 .sc-red { color:#c0392b !important; }
+#sc-error { white-space:pre-line; }
+.sc-files { margin-top:10px; border:1px solid var(--cip-border); border-radius:8px; background:#fff; overflow:hidden; }
+.sc-f { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:7px 12px; font-size:12px;
+  border-bottom:1px solid var(--cip-warm); border-left:3px solid transparent; }
+.sc-f:last-child { border-bottom:0; }
+.sc-f.active { background:var(--cip-orange-bg); border-left-color:var(--cip-orange); }
+.sc-fno { display:inline-block; flex-shrink:0; font-size:10px; font-weight:700; line-height:1.6; padding:0 6px;
+  border-radius:4px; background:var(--cip-warm); color:var(--cip-text2); white-space:nowrap; }
+.sc-f-name { flex:1 1 200px; min-width:0; font-weight:600; color:var(--cip-text); overflow-wrap:anywhere; }
+.sc-f select { font-size:12px; padding:3px 6px; border:1px solid var(--cip-border2); border-radius:5px; background:#fff; max-width:240px; }
+.sc-f-sheet { color:var(--cip-text3); }
+.sc-f-n { font-variant-numeric:tabular-nums; color:var(--cip-text2); }
+.sc-f-ok { color:#1a7f45; font-variant-numeric:tabular-nums; }
+.sc-f-bad { color:#c0392b; font-weight:700; }
+.sc-f-btn { font-size:11px; padding:3px 10px; }
+.sc-f-x { border:0; background:transparent; color:var(--cip-text3); font-size:14px; width:28px; height:28px; border-radius:6px; cursor:pointer; }
+.sc-f-x:hover { background:#fdf4f3; color:#c0392b; }
+.sc-f-all { padding:6px 12px; text-align:right; background:var(--cip-offwhite); }
+.sc-gen-for { font-weight:400; color:var(--cip-text2); font-size:12px; }
 .sc-map-row { display:flex; gap:14px; flex-wrap:wrap; margin:10px 0 14px; padding:10px 14px;
   background:var(--cip-offwhite); border:1px solid var(--cip-border); border-radius:8px; }
 .sc-map-f { display:flex; align-items:center; gap:6px; font-size:11px; color:var(--cip-text2); }
@@ -2229,27 +2248,25 @@ button.mt-chip.ph:hover{background:#cfe5f8}
       <!-- ① 上傳 -->
       <div class="pc-step-label"><span class="pc-step-no">1</span> 上傳貼紙檔</div>
       <label class="sc-drop" id="sc-drop">
-        <input type="file" id="sc-file" accept=".xls,.xlsx" style="display:none">
+        <input type="file" id="sc-file" accept=".xls,.xlsx" multiple style="display:none">
         <div class="sc-drop-icon">🏷️</div>
-        <div class="sc-drop-title">點擊或拖曳 XLS / XLSX 檔案到此</div>
+        <div class="sc-drop-title">點擊或拖曳 XLS / XLSX 檔案到此（可以一次選多個，也可以分次加入）</div>
         <div class="sc-drop-hint">
           <b>原始統單貼紙檔</b>（各品牌欄位名稱不同都可以，會自動對應）→ 產生條碼後匯出，拿去印貼紙<br>
           分箱規則：業務可組成「數字.名稱」→ 寄該業務；其餘一律依「寄送／區域」分區（沒有區域欄也可以）<br>
-          <b>已含條碼的檔</b>（含 條碼內容・分箱組）→ 直接開始掃碼清點
+          <b>已含條碼的檔</b>（含 條碼內容・分箱組）→ 直接開始掃碼清點<br>
+          <b>多個檔一起清點</b>：名稱相同的分箱組會併成同一箱，每張貼紙會標示來自哪個檔
         </div>
         <div class="sc-file-name" id="sc-name"></div>
       </label>
 
-      <div id="sc-sheet-row" style="display:none;margin-top:10px">
-        <span class="sc-map-f">分頁 <select id="sc-sheet"></select></span>
-        <span class="sc-gen-hint" style="margin-left:8px">這個檔有多個分頁，認錯可以自己換</span>
-      </div>
+      <div class="sc-files" id="sc-files" style="display:none"></div>
 
       <div class="error-box" id="sc-error" style="display:none"></div>
 
       <!-- ②-A 產生條碼（上傳原始檔時） -->
       <div id="sc-gen" style="display:none">
-        <div class="pc-step-label" style="margin-top:22px"><span class="pc-step-no">2</span> 欄位對應（認錯了可以自己改）</div>
+        <div class="pc-step-label" style="margin-top:22px"><span class="pc-step-no">2</span> 欄位對應（認錯了可以自己改）<span id="sc-gen-for" class="sc-gen-for"></span></div>
         <div class="sc-map-row" id="sc-map-row"></div>
 
         <div class="pc-step-label"><span class="pc-step-no">3</span> 產生條碼欄位</div>
@@ -2258,8 +2275,8 @@ button.mt-chip.ph:hover{background:#cfe5f8}
           <input id="sc-period" class="pc-search" style="width:92px;margin:0" maxlength="4" placeholder="必填">
           <span class="sc-gen-hint">條碼＝檔期代號＋5 位流水號（例 <b id="sc-code-eg">21100001</b>），全域唯一不重複</span>
           <span style="flex:1"></span>
-          <button class="btn btn-primary" onclick="SCAN.exportCoded()">⬇ 下載含條碼檔（拿去印貼紙）</button>
-          <button class="btn btn-dark" onclick="SCAN.startCount()">▶ 直接開始清點</button>
+          <button class="btn btn-primary" id="sc-dl" onclick="SCAN.exportCoded()">⬇ 下載含條碼檔（拿去印貼紙）</button>
+          <button class="btn btn-dark" id="sc-go" onclick="SCAN.startCount()">▶ 直接開始清點</button>
         </div>
         <div class="pc-stats-row" id="sc-gen-stats"></div>
         <div class="sc-warn-box" id="sc-gen-warn" style="display:none"></div>
@@ -3961,14 +3978,13 @@ const SCAN = (() => {
   const $ = id => document.getElementById(id);
   let DATA = null;      // {條碼: item}
   let GROUPS = [];      // [{name, items:[]}]
-  let RAW = null;       // 原始檔資料列（未含條碼時）
-  let RAW_HEADERS = []; // 原始檔欄位順序
-  let MAP = {};         // 欄位對應：{store, area, sales, sno, type, item, ord} → 實際欄名
-  let SHEETS = [];      // 檔案中可用的分頁 [{nm, r, kind}]
-  let SRC_NAME = '';    // 來源檔名
+  /* 可同時匯入多個檔。每個檔一筆：
+     { id, name, size, mtime, sheets, si, kind:'raw'|'coded', raw, headers, map, period, base, items, key, st }
+     st＝這個檔的掃描進度；進度跟著「檔」存，所以單獨清點或跟別的檔合併清點，進度都接得上。 */
+  let FILES = [];
+  let act = null;       // 目前在設定欄位／檔期的原始檔
+  let fid = 0;
   let cur = null;       // 目前分箱組
-  let ST = { scanned:{}, sealed:{}, who:'' };
-  let KEY = null;       // localStorage key
   let ac = null, timer = null;
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -4002,86 +4018,157 @@ const SCAN = (() => {
   }
 
   /* ── 讀檔（自動判斷：原始檔 or 已含條碼檔） ── */
-  function readFile(f) {
-    $('sc-error').style.display = 'none';
-    SRC_NAME = f.name;
+  const readBuf = f => new Promise((ok, no) => {
     const fr = new FileReader();
-    fr.onload = ev => {
-      let wb;
-      try { wb = XLSX.read(new Uint8Array(ev.target.result), { type:'array' }); }
-      catch (err) { showErr('檔案讀取失敗：' + err.message); return; }
-
-      SHEETS = [];
-      for (const nm of wb.SheetNames) {
-        const r = XLSX.utils.sheet_to_json(wb.Sheets[nm], { defval:'' });
-        if (!r.length) continue;
-        // 表頭原始順序：Object.keys 會把「1」這種純數字欄名排到最前面，不能拿來當欄序
-        const hdr = (XLSX.utils.sheet_to_json(wb.Sheets[nm], { header:1, defval:'' })[0] || []).map(String);
-        const hs = Object.keys(r[0]);
-        if (hs.includes('條碼內容') && hs.includes('分箱組')) { SHEETS.push({ nm, r, hdr, kind:'coded' }); continue; }
-        const m = autoMap(hs);
-        // 分箱要嘛靠業務、要嘛靠區域，兩者至少要有一個
-        if (m.store && (m.area || m.sales || m.sno)) SHEETS.push({ nm, r, hdr, kind:'raw' });
-      }
-      if (!SHEETS.length) {
-        showErr('認不出這個檔案的格式。原始檔需要有「櫃點／店家」欄，再加上「寄送／區域」或「業務」其中之一；已加工檔需含「條碼內容・分箱組」欄位。');
-        return;
-      }
-
-      $('sc-drop').classList.add('loaded');
-      $('topbar-tag').textContent = f.name;
-      $('sc-sheet-row').style.display = SHEETS.length > 1 ? 'block' : 'none';
-      $('sc-sheet').innerHTML = SHEETS.map((s, i) =>
-        `<option value="${i}">${esc(s.nm)}（${s.r.length} 列${s.kind === 'coded' ? '・已含條碼' : ''}）</option>`).join('');
-      useSheet(0);
-    };
+    fr.onload = ev => ok(ev.target.result);
+    fr.onerror = () => no(fr.error || new Error('無法讀取'));
     fr.readAsArrayBuffer(f);
+  });
+
+  async function parseFile(f) {
+    let wb;
+    try { wb = XLSX.read(new Uint8Array(await readBuf(f)), { type:'array' }); }
+    catch (err) { throw new Error(`「${f.name}」讀取失敗：${err.message}`); }
+
+    const sheets = [];
+    for (const nm of wb.SheetNames) {
+      const r = XLSX.utils.sheet_to_json(wb.Sheets[nm], { defval:'' });
+      if (!r.length) continue;
+      // 表頭原始順序：Object.keys 會把「1」這種純數字欄名排到最前面，不能拿來當欄序
+      const hdr = (XLSX.utils.sheet_to_json(wb.Sheets[nm], { header:1, defval:'' })[0] || []).map(String);
+      const hs = Object.keys(r[0]);
+      if (hs.includes('條碼內容') && hs.includes('分箱組')) { sheets.push({ nm, r, hdr, kind:'coded' }); continue; }
+      const m = autoMap(hs);
+      // 分箱要嘛靠業務、要嘛靠區域，兩者至少要有一個
+      if (m.store && (m.area || m.sales || m.sno)) sheets.push({ nm, r, hdr, kind:'raw' });
+    }
+    if (!sheets.length) throw new Error(`認不出「${f.name}」的格式。原始檔需要有「櫃點／店家」欄，再加上「寄送／區域」或「業務」其中之一；已加工檔需含「條碼內容・分箱組」欄位。`);
+
+    const o = { id: ++fid, name: f.name, size: f.size, mtime: f.lastModified, sheets };
+    useSheet(o, 0);
+    return o;
   }
 
-  /* ── 套用某個分頁 ── */
-  function useSheet(i) {
-    const sh = SHEETS[i];
+  /* ── 匯入一批檔案（可一次多選，也可以分次加入） ── */
+  let queue = Promise.resolve();
+  function addFiles(list) { queue = queue.then(() => doAdd(list)); return queue; }
+  async function doAdd(list) {
+    const errs = [];
+    // 固定依檔名排序：同檔期的流水號是接續編的，順序不能隨選檔方式變動
+    const batch = [...list].sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant', { numeric: true }));
+    for (const f of batch) {
+      if (!/\.(xls|xlsx)$/i.test(f.name)) { errs.push(`「${f.name}」不是 Excel 檔，請上傳 .xls 或 .xlsx`); continue; }
+      const same = FILES.findIndex(x => x.name === f.name);
+      if (same >= 0 && FILES[same].size === f.size && FILES[same].mtime === f.lastModified) {
+        errs.push(`「${f.name}」已經匯入過了，沒有重複加入。`); continue;
+      }
+      let o;
+      try { o = await parseFile(f); } catch (err) { errs.push(err.message); continue; }
+      if (same >= 0 && confirm(`已經有一個同名的檔案「${f.name}」。\n\n確定＝用新的取代舊的\n取消＝兩個都保留，一起清點`)) {
+        if (act === FILES[same]) act = null;
+        FILES[same] = o;
+      } else FILES.push(o);
+      if (o.kind === 'raw' && !act) act = o;
+    }
+    refresh(errs);
+  }
+
+  function removeFile(id) {
+    const i = FILES.findIndex(f => f.id === id);
+    if (i < 0) return;
+    if (act === FILES[i]) act = null;
+    FILES.splice(i, 1);
+    refresh();
+  }
+  function clearFiles() { FILES = []; act = null; refresh(); }
+
+  /* ── 套用某個檔的某個分頁 ── */
+  function useSheet(f, i) {
+    const sh = f.sheets[i];
     if (!sh) return;
-    const rows = sh.r, used = sh.nm;
-    $('sc-error').style.display = 'none';
+    const rows = sh.r;
+    f.si = i; f.kind = sh.kind; f.st = null;
     // 依原檔表頭順序排欄位（Object.keys 會把數字欄名排前面，匯出時欄序會跑掉）
     const keys = Object.keys(rows[0]).filter(k => k !== '' && k != null && !/^__EMPTY/.test(k));
     const seen = new Set();
-    RAW_HEADERS = [];
-    (sh.hdr || []).forEach(h => { if (keys.includes(h) && !seen.has(h)) { seen.add(h); RAW_HEADERS.push(h); } });
-    keys.forEach(k => { if (!seen.has(k)) { seen.add(k); RAW_HEADERS.push(k); } });
-    MAP = autoMap(RAW_HEADERS);
+    f.headers = [];
+    (sh.hdr || []).forEach(h => { if (keys.includes(h) && !seen.has(h)) { seen.add(h); f.headers.push(h); } });
+    keys.forEach(k => { if (!seen.has(k)) { seen.add(k); f.headers.push(k); } });
+    const M = f.map = autoMap(f.headers);
 
     if (sh.kind === 'coded') {
-      RAW = null;
-      $('sc-gen').style.display = 'none';
-      const items = [];
+      f.raw = null;
+      f.items = [];
       rows.forEach((r, j) => {
         const code = String(r['條碼內容']).trim();
         if (!code) return;
-        items.push({
+        f.items.push({
           code, idx: j,
           grp:    String(r['分箱組']).trim(),
           serial: String(r['流水號'] || '').trim(),
-          店:  MAP.store ? (r[MAP.store] || '') : '',
-          櫃型: [MAP.type ? r[MAP.type] : '', MAP.item ? r[MAP.item] : ''].filter(Boolean).join(' '),
-          訂單: MAP.ord   ? (r[MAP.ord]  || '') : '',
-          寄送: MAP.area  ? (r[MAP.area] || '') : ''
+          店:  M.store ? (r[M.store] || '') : '',
+          櫃型: [M.type ? r[M.type] : '', M.item ? r[M.item] : ''].filter(Boolean).join(' '),
+          訂單: M.ord   ? (r[M.ord]  || '') : '',
+          寄送: M.area  ? (r[M.area] || '') : ''
         });
       });
-      if (!items.length) { showErr('這個分頁裡沒有任何條碼資料。'); return; }
-      $('sc-name').textContent = `✓ ${SRC_NAME}　分頁「${used}」・${items.length} 張・已含條碼，可直接清點`;
-      initData(items);
     } else {
-      RAW = rows;
-      $('sc-work').style.display = 'none';
-      $('sc-gen').style.display = 'block';
-      const m = SRC_NAME.match(/(\d{2,4})\s*檔/) || SRC_NAME.match(/^(\d{2,4})/);
-      $('sc-period').value = m ? m[1] : '';
-      $('sc-name').textContent = `✓ ${SRC_NAME}　分頁「${used}」・${rows.length} 列（尚未含條碼）`;
-      renderMap();
-      renderGen();
+      f.raw = rows;
+      f.items = null;
+      if (f.period == null) {
+        const m = f.name.match(/(\d{2,4})\s*檔/) || f.name.match(/^(\d{2,4})/);
+        f.period = m ? m[1] : '';
+      }
     }
+  }
+
+  /* ── 檔案有增減或換分頁後，重算整個畫面 ── */
+  function refresh(errs) {
+    const e = [...(errs || [])];
+    FILES.forEach(f => { if (f.kind === 'coded' && !f.items.length) e.push(`「${f.name}」的分頁「${f.sheets[f.si].nm}」裡沒有任何條碼資料。`); });
+    $('sc-error').style.display = 'none';
+
+    const raws = FILES.filter(f => f.kind === 'raw');
+    if (!raws.includes(act)) act = raws[0] || null;
+    $('sc-drop').classList.toggle('loaded', FILES.length > 0);
+    $('topbar-tag').textContent = FILES.length > 1 ? FILES.length + ' 個檔案' : (FILES[0] ? FILES[0].name : '');
+    $('sc-gen').style.display = act ? 'block' : 'none';
+    if (act) { $('sc-period').value = act.period; renderMap(); renderGen(); } else renderFiles();
+
+    // 全部都已含條碼 → 直接進清點；還有原始檔 → 等按「開始清點」
+    const bad = FILES.length && !raws.length ? initData() : (stopWork(), '');
+    if (bad) e.push(bad);
+    if (e.length) showErr(e.join('\n'));
+  }
+  function stopWork() { DATA = null; GROUPS = []; cur = null; $('sc-work').style.display = 'none'; }
+
+  const noOf = f => FILES.indexOf(f) + 1;
+  const multi = () => FILES.length > 1;
+  const tag = f => multi() ? `<span class="sc-fno" title="${esc(f.name)}">檔${noOf(f)}</span>` : '';
+
+  function renderFiles() {
+    const box = $('sc-files');
+    const sum = FILES.reduce((n, f) => n + countOf(f), 0);
+    $('sc-name').textContent = FILES.length ? `✓ 已匯入 ${FILES.length} 個檔，共 ${sum} 張　（可以再加入其他檔案一起清點）` : '';
+    box.style.display = FILES.length ? 'block' : 'none';
+    if (!FILES.length) { box.innerHTML = ''; return; }
+    box.innerHTML = FILES.map(f => {
+      const sel = f.sheets.length > 1
+        ? `<select data-sheet="${f.id}" title="這個檔有多個分頁，認錯可以自己換">${f.sheets.map((s, i) =>
+            `<option value="${i}"${i === f.si ? ' selected' : ''}>${esc(s.nm)}（${s.r.length} 列${s.kind === 'coded' ? '・已含條碼' : ''}）</option>`).join('')}</select>`
+        : `<span class="sc-f-sheet">分頁「${esc(f.sheets[0].nm)}」</span>`;
+      const n = countOf(f);
+      const stat = f.kind === 'coded' ? '<span class="sc-f-ok">已含條碼</span>'
+        : !okPeriod(f) ? '<span class="sc-f-bad">⚠ 請填檔期代號</span>'
+        : !ready(f)    ? '<span class="sc-f-bad">⚠ 請指定欄位</span>'
+        : `<span class="sc-f-ok">條碼 ${codeOf(f, 1)}～${codeOf(f, n)}</span>`;
+      return `<div class="sc-f${f === act ? ' active' : ''}">
+        <span class="sc-fno">檔${noOf(f)}</span>
+        <span class="sc-f-name" title="${esc(f.name)}">${esc(f.name)}</span>
+        ${sel}<span class="sc-f-n">${n} 張</span>${stat}
+        ${f.kind === 'raw' && multi() ? `<button type="button" class="btn btn-ghost sc-f-btn" data-set="${f.id}">${f === act ? '設定中' : '設定'}</button>` : ''}
+        <button type="button" class="sc-f-x" data-del="${f.id}" title="移除這個檔" aria-label="移除 ${esc(f.name)}">✕</button></div>`;
+    }).join('') + (multi() ? '<div class="sc-f-all"><button type="button" class="btn btn-ghost sc-f-btn" data-clear="1">全部移除</button></div>' : '');
   }
 
   /* ── 欄位對應（各品牌欄位名稱不同，先自動猜，猜錯可手改） ── */
@@ -4102,39 +4189,67 @@ const SCAN = (() => {
     return m;
   }
   function renderMap() {
+    const MAP = act.map;
     $('sc-map-row').innerHTML = FIELDS.map(f => {
       const miss = f.req && !MAP[f.k] ? ' miss' : '';
       const opts = ['<option value="">（無）</option>',
-        ...RAW_HEADERS.map(h => `<option value="${esc(h)}"${MAP[f.k] === h ? ' selected' : ''}>${esc(h)}</option>`)].join('');
+        ...act.headers.map(h => `<option value="${esc(h)}"${MAP[f.k] === h ? ' selected' : ''}>${esc(h)}</option>`)].join('');
       return `<span class="sc-map-f${f.req ? ' req' : ''}${miss}">${f.label}${f.req ? ' *' : ''}
         <select data-k="${f.k}">${opts}</select></span>`;
     }).join('');
   }
   // 只取「櫃點／店家」有值的列（空白分隔列自動略過）
-  const validRows = () => (RAW && MAP.store)
-    ? RAW.filter(r => String(r[MAP.store] ?? '').trim() !== '') : [];
+  const validRows = f => (f.raw && f.map.store)
+    ? f.raw.filter(r => String(r[f.map.store] ?? '').trim() !== '') : [];
+  const countOf  = f => f.kind === 'coded' ? f.items.length : validRows(f).length;
+  const okPeriod = f => /^\d{1,4}$/.test(f.period);
+  const okMap    = f => !!(f.map.store && (f.map.area || f.map.sales || f.map.sno));
+  const ready    = f => f.kind === 'coded' || (okPeriod(f) && okMap(f));
+  const codeOf   = (f, n) => f.period + String(f.base + n).padStart(5, '0');
+
+  /* ── 條碼起號 ──
+     條碼＝檔期代號＋5 位流水號。多個檔用同一個檔期代號時，後面的檔接續前面的號碼往下編，
+     否則兩個檔都會有 21100001，掃描時分不出是哪一張。                                  */
+  function assignBase() {
+    const next = {};
+    FILES.filter(f => f.kind === 'raw').forEach(f => {
+      f.base = 0; f.after = [];
+      if (!okPeriod(f)) return;
+      const p = f.period;
+      if (!next[p]) {
+        next[p] = { n: 0, by: [] };
+        FILES.filter(c => c.kind === 'coded').forEach(c => {
+          const max = c.items.reduce((a, o) =>
+            o.code.length === p.length + 5 && o.code.startsWith(p) && /^\d+$/.test(o.code) ? Math.max(a, +o.code.slice(p.length)) : a, 0);
+          if (max) { next[p].n = Math.max(next[p].n, max); next[p].by.push(c); }
+        });
+      }
+      f.base = next[p].n; f.after = [...next[p].by];
+      next[p].n += validRows(f).length; next[p].by.push(f);
+    });
+  }
 
   /* ── 分箱規則 ──
      業務要能組成「數字.名稱」才算指定業務（例 47.潘小民；或 業務編號 No.18 ＋ 業務 Tommy → 18.Tommy），
      其餘一律（空白／0／#N/A／廠商名／經銷商…）依「寄送／區域」分區出貨。            */
   const SALES_PAT = /^\d+\.\s*\S/;
-  function salesKey(r) {
+  function salesKey(r, MAP) {
     const nm = CLEAN(MAP.sales ? r[MAP.sales] : '');
     const no = CLEAN(MAP.sno   ? r[MAP.sno]   : '');
     if (no) { const d = (no.match(/\d+/) || [''])[0]; return (d && nm) ? d + '.' + nm : ''; }
     return nm;
   }
 
-  function computeItems() {
-    const period = String($('sc-period').value).trim();
+  function computeItems(f) {
+    const MAP = f.map;
     const items = [], total = {}, seen = {};
-    validRows().forEach((r, i) => {
+    validRows(f).forEach((r, i) => {
       const area = CLEAN(r[MAP.area]);
-      const key  = salesKey(r);
+      const key  = salesKey(r, MAP);
       const grp  = SALES_PAT.test(key) ? key : (area ? '區-' + area : '⚠無業務且無寄送');
       total[grp] = (total[grp] || 0) + 1;
       items.push({ raw: r, grp, idx: i,
-        code: period + String(i + 1).padStart(5, '0'),
+        code: codeOf(f, i + 1),
         店:   r[MAP.store] || '',
         櫃型: [MAP.type ? r[MAP.type] : '', MAP.item ? r[MAP.item] : ''].filter(Boolean).join(' '),
         訂單: MAP.ord  ? (r[MAP.ord]  || '') : '',
@@ -4150,18 +4265,23 @@ const SCAN = (() => {
 
   /* ── 產生條碼區的統計與檢查 ── */
   function renderGen() {
-    if (!RAW) return;
-    const period = String($('sc-period').value).trim();
-    const okPeriod = /^\d{1,4}$/.test(period);
-    const okMap = !!(MAP.store && (MAP.area || MAP.sales || MAP.sno));
-    $('sc-code-eg').textContent = okPeriod ? period + '00001' : '？？？00001';
-    document.querySelectorAll('#sc-gen .btn').forEach(b => b.disabled = !(okPeriod && okMap));
-    $('sc-period').classList.toggle('sc-need', !okPeriod);
+    if (!act) return;
+    const MAP = act.map;
+    act.period = String($('sc-period').value).trim();
+    assignBase();
+    renderFiles();
+    const raws = FILES.filter(f => f.kind === 'raw');
+    $('sc-gen-for').innerHTML = multi() ? '　' + tag(act) + ' ' + esc(act.name) : '';
+    $('sc-code-eg').textContent = okPeriod(act) ? codeOf(act, 1) : '？？？00001';
+    document.querySelectorAll('#sc-gen .btn').forEach(b => b.disabled = !raws.every(ready));
+    $('sc-dl').textContent = raws.length > 1 ? `⬇ 下載含條碼檔（${raws.length} 個檔，拿去印貼紙）` : '⬇ 下載含條碼檔（拿去印貼紙）';
+    $('sc-go').textContent = multi() ? `▶ ${FILES.length} 個檔一起開始清點` : '▶ 直接開始清點';
+    $('sc-period').classList.toggle('sc-need', !okPeriod(act));
     FIELDS.forEach(f => {
       const el = $('sc-map-row').querySelector(`[data-k="${f.k}"]`);
       if (el) el.parentElement.classList.toggle('miss', f.req && !MAP[f.k]);
     });
-    if (!okMap) {
+    if (!okMap(act)) {
       $('sc-gen-stats').innerHTML = '';
       const w = $('sc-gen-warn');
       w.style.display = 'block';
@@ -4169,7 +4289,7 @@ const SCAN = (() => {
       return;
     }
 
-    const { items, total } = computeItems();
+    const { items, total } = computeItems(act);
     const grpNames = Object.keys(total);
     const bySales = grpNames.filter(g => !g.startsWith('區-') && !g.startsWith('⚠')).length;
     const byArea  = grpNames.filter(g => g.startsWith('區-')).length;
@@ -4187,13 +4307,16 @@ const SCAN = (() => {
     // 檢查
     const warns = [];
 
-    if (!okPeriod) warns.push(`<b>請先填「檔期代號」</b>（1～4 位數字），填好才能下載或開始清點。檔名裡有數字時會自動帶入（例 <b>211檔期-…</b>、<b>LS-208檔…</b>），這個檔名沒有數字就要自己填。`);
+    const wait = raws.filter(f => f !== act && !ready(f));
+    if (wait.length) warns.push(`還有 <b>${wait.length}</b> 個檔沒設定好（${wait.map(f => tag(f) + ' ' + esc(f.name)).join('、')}），請按上面清單的「設定」補完，才能下載或開始清點。`);
+    raws.filter(f => f.base && okPeriod(f)).forEach(f => warns.push(`${tag(f)} ${esc(f.name)} 和 ${f.after.map(a => tag(a) + ' ' + esc(a.name)).join('、')} 用同一個檔期代號 <b>${esc(f.period)}</b>，條碼已自動接續，從 <b>${codeOf(f, 1)}</b> 開始編，避免號碼重複。<b>如果這個檔的貼紙之前已經印過</b>，請改匯入當時下載的「-含條碼」檔，否則號碼會對不上。`));
+    if (!okPeriod(act)) warns.push(`<b>請先填「檔期代號」</b>（1～4 位數字），填好才能下載或開始清點。檔名裡有數字時會自動帶入（例 <b>211檔期-…</b>、<b>LS-208檔…</b>），這個檔名沒有數字就要自己填。`);
 
-    const vr = validRows();
+    const vr = validRows(act);
 
     const odd = {};
     vr.forEach(r => {
-      if (SALES_PAT.test(salesKey(r))) return;
+      if (SALES_PAT.test(salesKey(r, MAP))) return;
       const shown = [CLEAN(MAP.sno ? r[MAP.sno] : ''), CLEAN(MAP.sales ? r[MAP.sales] : '')]
                       .filter(Boolean).join(' ');
       if (shown && !['0', '#N/A', '#N/A!'].includes(shown)) odd[shown] = (odd[shown] || 0) + 1;
@@ -4225,12 +4348,19 @@ const SCAN = (() => {
   }
 
   /* ── 匯出含條碼檔（給標籤機） ── */
-  function exportCoded() {
-    if (!RAW) return;
-    const period = String($('sc-period').value).trim();
-    if (!/^\d{1,4}$/.test(period)) { alert('請先填檔期代號（1～4 位數字）。'); return; }
-
-    const { items, total } = computeItems();
+  async function exportCoded() {
+    const raws = FILES.filter(f => f.kind === 'raw');
+    if (!raws.length) return;
+    if (!raws.every(okPeriod)) { alert('請先填檔期代號（1～4 位數字）。'); return; }
+    assignBase();
+    for (let i = 0; i < raws.length; i++) {
+      if (i) await new Promise(r => setTimeout(r, 600));   // 連續下載要隔開，瀏覽器才不會吃掉後面的檔
+      exportOne(raws[i]);
+    }
+  }
+  function exportOne(f) {
+    const RAW_HEADERS = f.headers;
+    const { items, total } = computeItems(f);
     const head = [...RAW_HEADERS, '分箱組', '流水號', '條碼內容', 'Code39字型用'];
     const line = o => [...RAW_HEADERS.map(h => o.raw[h] ?? ''), o.grp, o.serial, o.code, `*${o.code}*`];
     const wb = XLSX.utils.book_new();
@@ -4254,48 +4384,99 @@ const SCAN = (() => {
     ws3['!freeze'] = { xSplit: 0, ySplit: 1 };
     XLSX.utils.book_append_sheet(wb, ws3, '封箱清單');
 
-    XLSX.writeFile(wb, SRC_NAME.replace(/\.(xlsx|xls)$/i, '') + '-含條碼.xlsx');
+    XLSX.writeFile(wb, f.name.replace(/\.(xlsx|xls)$/i, '') + '-含條碼.xlsx');
   }
 
   function startCount() {
-    if (!RAW) return;
-    const period = String($('sc-period').value).trim();
-    if (!/^\d{1,4}$/.test(period)) { alert('請先填檔期代號（1～4 位數字）。'); return; }
-    initData(computeItems().items);
+    const raws = FILES.filter(f => f.kind === 'raw');
+    if (!raws.length) return;
+    if (!raws.every(okPeriod)) { alert('請先填檔期代號（1～4 位數字）。'); return; }
+    assignBase();
+    const bad = initData();
+    if (bad) showErr(bad); else $('sc-error').style.display = 'none';
   }
 
-  /* ── 進入清點模式 ── */
-  function initData(items) {
-    DATA = {};
-    const gm = new Map();
-    items.forEach(o => {
-      DATA[o.code] = o;
-      if (!gm.has(o.grp)) gm.set(o.grp, []);
-      gm.get(o.grp).push(o);
-    });
-    GROUPS = [...gm.entries()].map(([name, list]) => ({ name, items: list }))
-               .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+  /* ── 進度存取（每個檔各存一份） ── */
+  const loadKey = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+  function loadSt(f, used) {
+    const codes = f.items.map(o => o.code).sort();
+    const base = 'cipScan:' + f.items[0].code.slice(0, 3) + '-' + f.items.length;
+    // 一般檔從 00001 起編，沿用原本的 key；接續編號的檔再加起號，才不會跟張數相同的另一個檔混在一起
+    f.key = /00001$/.test(codes[0]) && !used.has(base) ? base : base + '@' + codes[0];
+    used.add(f.key);
+    let st = loadKey(f.key);
+    if (!st && f.key !== base) {
+      const old = loadKey(base), own = new Set(codes);      // 舊版存下的進度，確定是這個檔的才接過來
+      const ks = old ? Object.keys(old.scanned || {}) : [];
+      if (ks.length && ks.every(c => own.has(c))) st = old;
+    }
+    f.st = Object.assign({ scanned:{}, sealed:{}, who:'' }, st || {});
+  }
 
-    KEY = 'cipScan:' + items[0].code.slice(0, 3) + '-' + items.length;
-    ST = JSON.parse(localStorage.getItem(KEY) || 'null') || { scanned:{}, sealed:{}, who:'' };
-    if (ST.who) $('sc-who').value = ST.who;
+  /* ── 進入清點模式（所有檔合在一起）；不能清點時回傳原因 ── */
+  function initData() {
+    const keep = cur;
+    const files = FILES.filter(f => f.kind === 'raw' || f.items.length);
+    files.forEach(f => { if (f.kind === 'raw') f.items = computeItems(f).items; });
+    if (!files.some(f => f.items.length)) { stopWork(); return '沒有任何可以清點的貼紙。'; }
+
+    // 兩個檔的條碼號碼撞在一起 → 掃描時分不出是哪一張，寧可擋下來也不能數錯
+    const own = new Map(), clash = new Map();
+    files.forEach(f => f.items.forEach(o => {
+      const a = own.get(o.code);
+      if (!a) own.set(o.code, f);
+      else if (a !== f) {
+        const k = a.id + '|' + f.id;
+        if (!clash.has(k)) clash.set(k, { a, f, n: 0, eg: o.code });
+        clash.get(k).n++;
+      }
+    }));
+    if (clash.size) {
+      stopWork();
+      return [...clash.values()].map(c =>
+        `檔${noOf(c.a)}「${c.a.name}」和檔${noOf(c.f)}「${c.f.name}」有 ${c.n} 張貼紙的條碼號碼相同（例 ${c.eg}），掃描時分不出是哪一個檔的，不能一起清點。`).join('\n') +
+        '\n貼紙已經印好：請按 ✕ 移除其中一個，分開清點。\n貼紙還沒印：請改匯入兩個原始檔，一起重新產生條碼，系統會自動把號碼錯開。';
+    }
+
+    DATA = {};
+    const gm = new Map(), used = new Set();
+    files.filter(f => f.items.length).forEach(f => {
+      loadSt(f, used);
+      f.items.forEach(o => {
+        o.f = f;
+        DATA[o.code] = o;
+        if (!gm.has(o.grp)) gm.set(o.grp, []);
+        gm.get(o.grp).push(o);
+      });
+    });
+    GROUPS = [...gm.entries()].map(([name, list]) => ({ name, items: list, files: [...new Set(list.map(o => o.f))] }))
+               .sort((a, b) => a.name.localeCompare(b.name, 'zh-Hant'));
+    const who = files.map(f => f.st && f.st.who).find(Boolean);
+    if (who) $('sc-who').value = who;
 
     $('sc-side-head').textContent = `分箱組（${GROUPS.length}）`;
     $('sc-work').style.display = 'block';
-    cur = null;
+    cur = GROUPS.some(g => g.name === keep) ? keep : null;   // 中途加檔，停在原本那一箱
     renderGroups(); renderWork();
-    banner('', '請選左側分箱組', '或直接掃第一張，系統自動判斷是哪一組');
+    if (cur) banner('', '目前這一箱：' + cur, '繼續掃描本組貼紙');
+    else banner('', '請選左側分箱組', '或直接掃第一張，系統自動判斷是哪一組');
     $('sc-input').focus();
+    return '';
   }
 
-  const save = () => { ST.who = $('sc-who').value.trim(); localStorage.setItem(KEY, JSON.stringify(ST)); };
-  const cntOf = g => g.items.filter(o => ST.scanned[o.code]).length;
+  const who = () => $('sc-who').value.trim();
+  const save = list => list.forEach(f => { f.st.who = who(); localStorage.setItem(f.key, JSON.stringify(f.st)); });
+  const liveFiles = () => [...new Set(GROUPS.flatMap(g => g.files))];
+  const isScanned = o => o.f.st.scanned[o.code];
+  const cntOf = g => g.items.filter(isScanned).length;
+  // 一箱含多個檔的貼紙時，每個檔都封過才算封箱（先前只封過其中一個檔的不算）
+  const sealOf = g => g.files.every(f => f.st.sealed[g.name]) ? g.files[0].st.sealed[g.name] : null;
 
   function renderGroups() {
     $('sc-grp-list').innerHTML = GROUPS.map(g => {
       const n = cntOf(g), t = g.items.length;
       const cls = ['sc-grp', g.name === cur ? 'active' : '', n === t ? 'done' : '',
-                   ST.sealed[g.name] ? 'sealed' : ''].join(' ');
+                   sealOf(g) ? 'sealed' : ''].join(' ');
       return `<div class="${cls}" data-g="${encodeURIComponent(g.name)}">
         <span class="sc-grp-name">${esc(g.name)}</span><span class="sc-grp-n">${n}/${t}</span></div>`;
     }).join('');
@@ -4310,20 +4491,20 @@ const SCAN = (() => {
       $('sc-seal').disabled = true;
       return;
     }
-    const done = g.items.filter(o => ST.scanned[o.code]);
-    const miss = g.items.filter(o => !ST.scanned[o.code]);
+    const done = g.items.filter(isScanned);
+    const miss = g.items.filter(o => !isScanned(o));
     $('sc-prog').innerHTML = `<b>${done.length}</b> / ${g.items.length}　` +
       (miss.length ? `<span style="color:#b8700a;font-weight:700">還缺 ${miss.length}</span>`
                    : `<span style="color:#1a7f45;font-weight:700">全數到齊</span>`);
     $('sc-bar-in').style.width = (done.length / g.items.length * 100) + '%';
 
-    const li = o => `<div class="sc-item"><span class="sc-sn">${(o.serial.split(' ').pop() || '').split('/')[0]}</span>
+    const li = o => `<div class="sc-item"><span class="sc-sn">${(o.serial.split(' ').pop() || '').split('/')[0]}</span>${tag(o.f)}
       <span class="sc-t">${esc(o.店)}　<span>${esc(o.櫃型)}</span></span></div>`;
     $('sc-miss').innerHTML = miss.map(li).join('') || '<div class="sc-empty">— 沒有缺件 —</div>';
     $('sc-done').innerHTML = done.map(li).join('') || '<div class="sc-empty">— 尚未掃描 —</div>';
 
-    $('sc-seal').disabled = miss.length > 0 || !!ST.sealed[g.name];
-    $('sc-seal').textContent = ST.sealed[g.name] ? '已封箱' : '封箱';
+    $('sc-seal').disabled = miss.length > 0 || !!sealOf(g);
+    $('sc-seal').textContent = sealOf(g) ? '已封箱' : '封箱';
   }
 
   function banner(kind, title, sub) {
@@ -4348,7 +4529,7 @@ const SCAN = (() => {
     }
     if (!o) {
       beep('err');
-      return banner('err', '查無此條碼', `<b>${esc(v)}</b> 不在這份檔案裡 — 可能是別檔期的貼紙`);
+      return banner('err', '查無此條碼', `<b>${esc(v)}</b> 不在${multi() ? `已匯入的 ${FILES.length} 個檔` : '這份檔案'}裡 — 可能是別檔期的貼紙`);
     }
 
     if (!cur) { cur = o.grp; renderGroups(); }        // 第一張自動定組
@@ -4356,23 +4537,23 @@ const SCAN = (() => {
     if (o.grp !== cur) {
       beep('warn');
       return banner('warn', '不是這一箱的',
-        `${esc(o.店)}<br>應歸 <b>${esc(o.grp)}</b>（${esc(o.serial)}）
+        `${tag(o.f)} ${esc(o.店)}<br>應歸 <b>${esc(o.grp)}</b>（${esc(o.serial)}）
          <a onclick="SCAN.jump('${encodeURIComponent(o.grp)}')"
             style="color:var(--cip-gold);cursor:pointer;font-weight:700;text-decoration:underline">切到該組</a>`);
     }
-    if (ST.scanned[o.code]) {
+    if (isScanned(o)) {
       beep('warn');
-      return banner('warn', '重複掃描', `${esc(o.店)}　${esc(o.serial)} 這張剛才掃過了`);
+      return banner('warn', '重複掃描', `${tag(o.f)} ${esc(o.店)}　${esc(o.serial)} 這張剛才掃過了`);
     }
 
-    ST.scanned[o.code] = { t: new Date().toISOString(), by: $('sc-who').value.trim() };
-    save(); renderGroups(); renderWork();
+    o.f.st.scanned[o.code] = { t: new Date().toISOString(), by: who() };
+    save([o.f]); renderGroups(); renderWork();
 
     const g = GROUPS.find(x => x.name === cur);
     const left = g.items.length - cntOf(g);
     beep('ok');
     banner('ok', left === 0 ? '全數到齊，可封箱' : 'OK　還缺 ' + left,
-      `${esc(o.店)}　<span style="color:var(--cip-text3)">${esc(o.櫃型)}　${esc(o.serial)}</span>`);
+      `${tag(o.f)} ${esc(o.店)}　<span style="color:var(--cip-text3)">${esc(o.櫃型)}　${esc(o.serial)}</span>`);
   }
 
   function jump(enc) {
@@ -4397,7 +4578,7 @@ const SCAN = (() => {
     if (!DATA) return;
     const rows = [['分箱組','應到件數','已掃件數','狀態','封箱時間','包裝人員']];
     GROUPS.forEach(g => {
-      const s = ST.sealed[g.name], n = cntOf(g);
+      const s = sealOf(g), n = cntOf(g);
       rows.push([g.name, g.items.length, n,
                  s ? '已封箱' : (n === g.items.length ? '到齊未封' : '缺件'),
                  s ? new Date(s.t).toLocaleString('zh-TW') : '', s ? s.by : '']);
@@ -4406,24 +4587,27 @@ const SCAN = (() => {
   }
   function exportMissing() {
     if (!DATA) return;
-    const rows = [['分箱組','流水號','條碼內容','櫃點','櫃型／通路','訂單','區域']];
-    GROUPS.forEach(g => g.items.filter(o => !ST.scanned[o.code]).forEach(o =>
-      rows.push([o.grp, o.serial, o.code, o.店, o.櫃型, o.訂單, o.寄送])));
+    const src = multi();   // 多個檔一起清點時，多一欄註明是哪個檔的
+    const rows = [['分箱組','流水號','條碼內容','櫃點','櫃型／通路','訂單','區域', ...(src ? ['來源檔案'] : [])]];
+    GROUPS.forEach(g => g.items.filter(o => !isScanned(o)).forEach(o =>
+      rows.push([o.grp, o.serial, o.code, o.店, o.櫃型, o.訂單, o.寄送, ...(src ? [o.f.name] : [])])));
     if (rows.length === 1) { alert('目前沒有未掃項目。'); return; }
     csv('未掃清單-' + stamp() + '.csv', rows);
   }
   function seal() {
     const g = GROUPS.find(x => x.name === cur);
     if (!g) return;
-    ST.sealed[g.name] = { t: new Date().toISOString(), by: $('sc-who').value.trim() || '(未填)', n: g.items.length };
-    save(); renderGroups(); renderWork(); beep('ok');
+    const t = new Date().toISOString();
+    g.files.forEach(f => { f.st.sealed[g.name] = { t, by: who() || '(未填)', n: g.items.filter(o => o.f === f).length }; });
+    save(g.files); renderGroups(); renderWork(); beep('ok');
     banner('ok', '已封箱：' + g.name, `${g.items.length} 件　${new Date().toLocaleString('zh-TW')}`);
   }
   function reset() {
     if (!DATA) return;
-    if (!confirm('確定清除本檔期所有掃描與封箱進度？此動作無法復原。')) return;
-    ST = { scanned:{}, sealed:{}, who: $('sc-who').value.trim() };
-    save(); cur = null; renderGroups(); renderWork();
+    const fs = liveFiles();
+    if (!confirm(fs.length > 1 ? `確定清除這 ${fs.length} 個檔的所有掃描與封箱進度？此動作無法復原。` : '確定清除本檔期所有掃描與封箱進度？此動作無法復原。')) return;
+    fs.forEach(f => { f.st = { scanned:{}, sealed:{}, who:'' }; });
+    save(fs); cur = null; renderGroups(); renderWork();
     banner('', '進度已清除', '可重新開始清點');
   }
 
@@ -4431,27 +4615,37 @@ const SCAN = (() => {
   (function init() {
     const drop = $('sc-drop'), input = $('sc-input');
 
-    $('sc-file').addEventListener('change', e => { if (e.target.files[0]) readFile(e.target.files[0]); });
+    $('sc-file').addEventListener('change', e => {
+      const list = [...e.target.files];
+      e.target.value = '';                           // 清空才能再選同一個檔
+      if (list.length) addFiles(list);
+    });
     drop.addEventListener('dragover',  e => { e.preventDefault(); drop.classList.add('dragover'); });
     drop.addEventListener('dragleave', () => drop.classList.remove('dragover'));
     drop.addEventListener('drop', e => {
       e.preventDefault(); drop.classList.remove('dragover');
-      const f = e.dataTransfer.files[0];
-      if (!f) return;
-      if (!/\.(xls|xlsx)$/i.test(f.name)) { showErr(`「${f.name}」不是 Excel 檔，請上傳 .xls 或 .xlsx`); return; }
-      readFile(f);
+      if (e.dataTransfer.files.length) addFiles([...e.dataTransfer.files]);
     });
 
     $('sc-grp-list').addEventListener('click', e => {
       const el = e.target.closest('.sc-grp');
       if (el) jump(el.dataset.g);
     });
-    $('sc-who').addEventListener('change', () => { if (KEY) save(); });
+    $('sc-who').addEventListener('change', () => { if (DATA) save(liveFiles()); });
     $('sc-period').addEventListener('input', renderGen);
-    $('sc-sheet').addEventListener('change', e => useSheet(+e.target.value));
+    $('sc-files').addEventListener('change', e => {
+      const f = FILES.find(x => x.id === +e.target.dataset.sheet);
+      if (f) { useSheet(f, +e.target.value); if (f.kind === 'raw') act = f; refresh(); }
+    });
+    $('sc-files').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.del) removeFile(+b.dataset.del);
+      else if (b.dataset.clear) clearFiles();
+      else if (b.dataset.set) { act = FILES.find(x => x.id === +b.dataset.set); $('sc-period').value = act.period; renderMap(); renderGen(); }
+    });
     $('sc-map-row').addEventListener('change', e => {
       if (!e.target.dataset.k) return;
-      MAP[e.target.dataset.k] = e.target.value;
+      act.map[e.target.dataset.k] = e.target.value;
       renderGen();
     });
 
@@ -4467,7 +4661,7 @@ const SCAN = (() => {
     });
     // 在本工具面板內點任何地方，游標自動回到掃描框
     $('panel-scan').addEventListener('click', e => {
-      if (DATA && !/^(INPUT|BUTTON|A|LABEL)$/.test(e.target.tagName)) input.focus();
+      if (DATA && !/^(INPUT|BUTTON|A|LABEL|SELECT|OPTION)$/.test(e.target.tagName)) input.focus();
     });
   })();
 
