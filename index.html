@@ -1488,6 +1488,58 @@ button.mt-chip.ph:hover{background:#cfe5f8}
 .mt-pv-img{display:block;max-width:100%;max-height:70vh;margin:0 auto;object-fit:contain;border-radius:6px;border:1px solid var(--cip-border);background:#f4f1ec;cursor:zoom-in}
 .mt-pv-ph{display:flex;align-items:center;justify-content:center;min-height:120px;padding:14px;text-align:center;font-size:13px;color:var(--cip-text2);background:#ececec;border:1px dashed #b5b5b5;border-radius:6px;word-break:break-word}
 /* ── /Tool I CSS ── */
+/* ── Tool L 休假預排 ── */
+.lv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.lv-bar .btn{padding:8px 14px}
+.lv-ym{font-size:19px;font-weight:800;min-width:128px;text-align:center;color:var(--cip-text);font-variant-numeric:tabular-nums}
+.lv-nav{width:38px;height:38px;border:1px solid var(--cip-border2);border-radius:6px;background:#fff;font-size:17px;cursor:pointer;color:var(--cip-text)}
+.lv-nav:hover{border-color:var(--cip-orange);background:var(--cip-orange-bg)}
+.lv-seg{display:flex;border:1px solid var(--cip-border2);border-radius:6px;overflow:hidden;background:#fff}
+.lv-seg button{border:0;background:transparent;padding:9px 14px;font:inherit;font-size:13px;color:var(--cip-text2);cursor:pointer;border-left:1px solid var(--cip-border)}
+.lv-seg button:first-child{border-left:0}
+.lv-seg button[aria-pressed=true]{background:var(--cip-charcoal);color:#fff;font-weight:700}
+.lv-sp{flex:1}
+.lv-mgr{font-size:12px;font-weight:700;color:#7a4b00;background:#fff3d6;border-radius:4px;padding:4px 8px}
+.lv-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--cip-border);border-radius:8px;overflow:hidden;background:var(--cip-border);gap:1px}
+.lv-wd{background:var(--cip-charcoal);color:#fff;text-align:center;font-size:13px;font-weight:700;padding:7px 0}
+.lv-d{background:#fff;min-height:112px;padding:6px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left}
+.lv-d:hover{box-shadow:inset 0 0 0 2px var(--cip-orange)}
+.lv-d:focus-visible{outline:3px solid var(--cip-orange);outline-offset:-3px}
+.lv-d.off{background:#faf1ef}
+.lv-d.out{background:#f1eeea}
+.lv-d.out>*{opacity:.5}
+.lv-dh{display:flex;align-items:center;gap:5px;min-width:0}
+.lv-n{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--cip-text);flex-shrink:0}
+.lv-d.off .lv-n{color:#b83015}
+.lv-d.today .lv-n{background:var(--cip-orange);color:#1c1c1c;border-radius:10px;padding:0 7px}
+.lv-hol{font-size:11px;font-weight:700;color:#b83015;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lv-hol.work{color:#1d5c93}
+.lv-c{font-size:12px;line-height:1.5;border-radius:4px;padding:1px 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#2c2826}
+.lv-c small{font-size:11px;opacity:.8}
+.lv-c.me{box-shadow:inset 0 0 0 1.5px #2c2826;font-weight:700}
+.lv-p{background:#d3e5f7}.lv-o{background:#fde3ad}.lv-b{background:#cfead6}
+.lv-more{font-size:11px;font-weight:700;color:var(--cip-text2);padding-left:4px}
+.lv-leg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:10px;font-size:12px;color:var(--cip-text2)}
+.lv-leg i{font-style:normal;border-radius:4px;padding:1px 8px;color:#2c2826}
+.lv-leg i.me{box-shadow:inset 0 0 0 1.5px #2c2826;font-weight:700;background:#fff}
+.lv-row{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--cip-border)}
+.lv-row+.mt-hint,.lv-row+.mt-err{margin-top:10px}
+#lv-derr+.mt-mf{margin-top:12px}
+.lv-row .lv-c{flex-shrink:0;margin-top:1px}
+.lv-rm{flex:1;min-width:0;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.lv-rm div{font-size:12px;color:var(--cip-text2)}
+.lv-ra{display:flex;gap:6px;flex-shrink:0}
+.lv-g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.lv-pv{background:var(--cip-orange-bg);border-radius:6px;padding:8px 12px;font-size:13px;line-height:1.7;color:var(--cip-text)}
+@media(max-width:820px){
+  .lv-d{min-height:78px;padding:3px}
+  .lv-dh{flex-direction:column;align-items:flex-start;gap:0}
+  .lv-hol{font-size:10px;max-width:100%}
+  .lv-c{font-size:11px;padding:1px 3px;text-overflow:clip}
+  .lv-c small{display:none}
+  .lv-sp{display:none}
+  .lv-seg{width:100%}.lv-seg button{flex:1;padding:10px 4px}
+}
 
 
 /* ── 側欄分類／分類頁 ── */
@@ -2458,6 +2510,22 @@ button.mt-chip.ph:hover{background:#cfe5f8}
     </div><!-- /panel-icc -->
 
     <!-- ══════════════════════════════
+         TOOL L: 生產部休假預排
+    ══════════════════════════════ -->
+    <div class="tool-panel" id="panel-leave">
+      <div class="page-head">
+        <div class="page-head-icon">🏖️</div>
+        <div>
+          <div class="page-head-title">生產部休假預排</div>
+          <div class="page-head-sub">點日期登記排休；自己登記的只能在同一台電腦修改或刪除</div>
+        </div>
+      </div>
+      <div class="lv-bar" id="lv-bar"></div>
+      <div class="ic-msg" id="lv-msg" hidden></div>
+      <div id="lv-body"></div>
+    </div><!-- /panel-leave -->
+
+    <!-- ══════════════════════════════
          TOOL K: 1F 耗材剩餘
     ══════════════════════════════ -->
     <div class="tool-panel" id="panel-matl">
@@ -2509,6 +2577,7 @@ const TOOL_META = {
   ext:  { title: '分機表', sub: '各樓層分機與人員位置' },
   icc:  { title: 'ICC 校色檔更新日誌', sub: '輸出機台 ICC profile 更新／驗證紀錄與到期提醒' },
   matl: { title: '1F 耗材剩餘', sub: '一樓卷材剩餘長度登記：先選類別、再選材料，自動換算才數' },
+  leave: { title: '生產部休假預排', sub: '點日期登記排休 → 依部門查看每天誰休假' },
 };
 
 /* ── 工具分類（唯一正本：側欄、首頁、分類頁都由這裡產生）──
@@ -2519,7 +2588,7 @@ const TOOL_CATS = [
   { key: 'post',     name: '後製工具', icon: '✂️', desc: '後製清點、包裝與出件',           tools: ['scan', 'ship'] },
   { key: 'sales',    name: '業務工具', icon: '💼', desc: '業務專案與客戶需求',             tools: ['posm'] },
   { key: 'acct',     name: '會計工具', icon: '🧾', desc: '帳務核對',                       tools: ['tc'] },
-  { key: 'mgmt',     name: '管理工具', icon: '📈', desc: '產能統計與急件追蹤',             tools: ['pc', 'urgent'], badge: 'ug-badge' },
+  { key: 'mgmt',     name: '管理工具', icon: '📈', desc: '產能統計、急件追蹤與休假預排',     tools: ['pc', 'urgent', 'leave'], badge: 'ug-badge' },
 ];
 const TOOL_INFO = {
   lamp:   { icon: '🔆', tag: 'A', desc: '從多分頁工單中篩選含指定關鍵字的資料列，清洗換行與欄號格式，匯出 XLSX / TXT 報表。' },
@@ -2532,6 +2601,7 @@ const TOOL_INFO = {
   ship:   { icon: '📦', tag: 'H', desc: '包裝掃碼登錄的資料依施工地點彙整，供出件人員登打貨運或匯出。' },
   icc:    { icon: '🎨', tag: 'J', desc: '記錄每台輸出機各個 ICC 校色檔的更新與驗證，預設每季到期，快到期或過期會主動提醒。' },
   matl:   { icon: '🧻', tag: 'K', desc: '登記一樓卷材剩餘長度，先選類別再選材料，自動帶出編號並換算才數；主管可自行增加類別與材料選項。' },
+  leave:  { icon: '🏖️', tag: 'L', desc: '生產部休假日曆，標示國定假日；點日期登記連休天數與時段，可只看印前、輸出或後製。' },
   maint:  { icon: '🛠️', tag: 'I', desc: '同事線上報修，設備工程師排程維修、休假與外出，可寄故障／恢復通知給全公司，並統計稼動率。' },
 };
 const catOf = id => TOOL_CATS.find(c => c.tools.indexOf(id) >= 0) || null;
@@ -5296,6 +5366,13 @@ const MAINT = (() => {
     ['2027-12-24','假日','補假'],
     ['2027-12-31','假日','補假']
   ];
+  /* 同一份官方日曆表中「落在週六、日」的國定假日名稱，只供日曆標註（休假預排用），不影響稼動率。每年與上面一起補。 */
+  const TW_HOLIDAYS_WEEKEND = [
+    ['2026-02-15','小年夜'], ['2026-02-28','和平紀念日'], ['2026-04-04','兒童節'], ['2026-04-05','清明節'],
+    ['2026-10-10','國慶日'], ['2026-10-25','臺灣光復暨金門古寧頭大捷紀念日'],
+    ['2027-02-06','春節'], ['2027-02-07','春節'], ['2027-02-28','和平紀念日'], ['2027-04-04','兒童節'],
+    ['2027-05-01','勞動節'], ['2027-10-10','國慶日'], ['2027-12-25','行憲紀念日']
+  ];
   const HOL_YEARS = [...new Set(TW_HOLIDAYS.map(x => x[0].slice(0, 4)))].join('、');
   const WEEKDAY_ZH = ['日', '一', '二', '三', '四', '五', '六'];
   const HMIN = 9, HMAX = 22;   // 第一格／最後一格（startHour）
@@ -5726,6 +5803,47 @@ const MAINT = (() => {
     return E('未知的 action：' + A, 'INVALID');
   }
 
+  /* ════════ 生產部休假預排（工具 L）模擬後端：規則與 .gs 的 lv* 一致；人名全是假的 ════════ */
+  function mockLeave(st, b, today, isMgr, E) {
+    if (!st.leaves) {
+      const mk = (dept, name, off, days, period, note) => ({ id: iccRid('V-'), dept, name, start: addDays(today, off), days, period, note, owner: 'other', updatedAt: 'u0' });
+      st.leaves = [mk('印前', '王小明', 2, 3, '整天', '家庭旅遊'), mk('輸出', '陳美玲', 2, 1, '上午', ''), mk('後製', '林大華', 3, 1, '晚上', '上課'), mk('後製', '張雅婷', 9, 5, '整天', '')];
+    }
+    const L = st.leaves, key = /^[A-Za-z0-9-]{20,64}$/.test(b.ownerKey || '') ? b.ownerKey : '';
+    const endOf = o => addDays(o.start, o.days - 1), mineOf = o => !!key && o.owner === key;
+    const view = o => ({ id: o.id, dept: o.dept, name: o.name, start: o.start, days: o.days, end: endOf(o), period: o.period,
+      note: (mineOf(o) || isMgr) ? o.note : '', hasNote: !!o.note, mine: mineOf(o), updatedAt: o.updatedAt });
+    const deny = () => (b.token && !isMgr && !st.tokens[b.token]) ? E('管理者登入已過期，請重新登入', 'AUTH')
+      : E('這筆不是用這台電腦登記的，只有原本那台電腦或管理者可以修改、刪除', 'DENIED');
+    if (b.action === 'lvList') return { ok: true, today, manager: isMgr, rows: L.filter(o => o.start <= b.to && endOf(o) >= b.from).map(view) };
+    if (b.action === 'lvDelete') {
+      const i = L.findIndex(o => o.id === b.id); if (i < 0) return E('找不到這筆排休（可能已被刪除），請重新整理', 'NOTFOUND');
+      if (!mineOf(L[i]) && !isMgr) return deny();
+      if (b.updatedAt !== L[i].updatedAt) return E('這筆排休剛剛被修改過，請重新整理後再編輯', 'CONFLICT');
+      L.splice(i, 1); return { ok: true };
+    }
+    const e = b.entry || {}, name = String(e.name || '').trim(), note = String(e.note || '').trim(), nk = t => t.replace(/\s+/g, '').toLowerCase();
+    if (['印前', '輸出', '後製'].indexOf(e.dept) < 0) return E('請選擇部門', 'INVALID');
+    if (['整天', '上午', '下午', '晚上'].indexOf(e.period) < 0) return E('請選擇時段', 'INVALID');
+    if (!name || name.length > 20) return E('請填寫姓名（20 字內）', 'INVALID');
+    if (note.length > 200) return E('原因備註不可超過 200 字', 'INVALID');
+    if (!isYmd(e.start)) return E('日期格式不正確', 'INVALID');
+    if (!Number.isInteger(e.days) || e.days < 1 || e.days > 60) return E('天數需為 1～60 的整數', 'INVALID');
+    let o = null;
+    if (e.id) {
+      o = L.find(x => x.id === e.id); if (!o) return E('找不到這筆排休（可能已被刪除），請重新整理', 'NOTFOUND');
+      if (!mineOf(o) && !isMgr) return deny();
+      if (e.updatedAt !== o.updatedAt) return E('這筆排休剛剛被修改過，請重新整理後再編輯', 'CONFLICT');
+    } else if (!key) return E('這個瀏覽器無法記住識別碼', 'INVALID');
+    const nw = { dept: e.dept, name, start: e.start, days: e.days, period: e.period, note };
+    const dup = L.find(x => x !== o && x.dept === nw.dept && nk(x.name) === nk(name) && x.start <= endOf(nw) && nw.start <= endOf(x) &&
+      (x.period === nw.period || x.period === '整天' || nw.period === '整天'));
+    if (dup) return E('重複登記：' + dup.dept + ' ' + dup.name + ' ' + dup.start + ' ' + dup.period + ' 已經排過了', 'INVALID');
+    if (!o) { o = { id: iccRid('V-'), owner: key }; L.push(o); }
+    Object.assign(o, nw, { updatedAt: String(Date.now()) + Math.random() });
+    return { ok: true, entry: view(o) };
+  }
+
   function mockDispatch(st, b) {
     const A = b.action, now = Date.now();
     const E = (error, errCode, extra) => Object.assign({ ok: false, error: error, errCode: errCode }, extra || {});
@@ -5941,6 +6059,8 @@ const MAINT = (() => {
       case 'iccList': case 'iccLog': case 'iccSaveMachine': case 'iccDeleteMachine':
       case 'iccSaveProfile': case 'iccDeleteProfile': case 'iccUpdate': case 'iccVerify':
         return mockIcc(st, b, today, E);
+      case 'lvList': case 'lvSave': case 'lvDelete':
+        return mockLeave(st, b, today, role === 'manager', E);
       default: return E('未知的 action：' + A, 'INVALID');
     }
   }
@@ -6009,7 +6129,7 @@ const MAINT = (() => {
 
   const RETRY_SAFE = ['ping', 'bootstrap', 'whoami', 'auth', 'logout', 'stats', 'doneItems', 'listBlocks', 'listFaults',
                       'submitRequest', 'sendFault', 'saveCalendar', 'importHolidays', 'getPhotos', 'getDirectory',
-                      'iccList', 'iccLog'];   // ICC 只放唯讀類；寫入類（iccSave*／iccUpdate…）不重送   // saveDirectory 不重試
+                      'iccList', 'iccLog', 'lvList'];   // ICC 只放唯讀類；寫入類（iccSave*／iccUpdate…）不重送   // saveDirectory 不重試
   async function call(action, params, opts) {
     opts = opts || {};
     S.loading++; paintStatus();
@@ -7446,7 +7566,8 @@ const MAINT = (() => {
 
   init();
   /* 提供給分機表等新模組重用登入／通行碼／modal，不要各自複製一份 */
-  const api = { call, loginModal, role: () => S.role || ss.get(K_ROLE) || '', openModal, toast, errText, esc, loadScript, addMonths: iccAddMonths };
+  const api = { call, loginModal, role: () => S.role || ss.get(K_ROLE) || '', openModal, toast, errText, esc, loadScript, addMonths: iccAddMonths,
+                logout, mock: MOCK, holidays: TW_HOLIDAYS, holidaysWeekend: TW_HOLIDAYS_WEEKEND };
   return { init, load, api, __test: { calcStats: calcStats, calcDoneItems: calcDoneItems } };
 })();
 
@@ -8949,6 +9070,242 @@ const MATL = (() => {
 })();
 
 /* ── /TOOL K ── */
+
+/* ════════════════════════════════════════════════
+   TOOL L — 生產部休假預排  (namespace: LEAVE)
+   後端與 Tool I 共用（lvList／lvSave／lvDelete）。能不能改一律由後端判斷：
+   每台電腦的瀏覽器有一組隨機識別碼（K_KEY），只有登記時那一組、或主管登入，才能修改刪除。
+════════════════════════════════════════════════ */
+const LEAVE = (() => {
+  const api = MAINT.api, esc = api.esc;
+  const $ = id => document.getElementById(id);
+  const DEPTS = ['印前', '輸出', '後製'], PERIODS = ['整天', '上午', '下午', '晚上'], CLS = { '印前': 'lv-p', '輸出': 'lv-o', '後製': 'lv-b' };
+  const WD = ['日', '一', '二', '三', '四', '五', '六'], SHOW = 4, DAYS_MAX = 60;
+  const K_KEY = 'cipLeave:key', K_ME = 'cipLeave:me', K_F = 'cipLeave:dept';
+  const ls = {
+    get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  };
+  function ownerKey() {
+    let k = ls.get(K_KEY);
+    if (!/^[A-Za-z0-9-]{20,64}$/.test(k)) {
+      k = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+      ls.set(K_KEY, k);
+    }
+    return ls.get(K_KEY) === k ? k : '';     // 存不進去（停用儲存）就當作沒有，後端會擋新增
+  }
+
+  /* ── 日期（一律用 UTC 運算，不受時區影響）── */
+  const T = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  const F = t => new Date(t).toISOString().slice(0, 10);
+  const add = (s, n) => F(T(s) + n * 864e5), wd = s => new Date(T(s)).getUTCDay();
+  const okDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s) && F(T(s)) === s;
+  const md = s => +s.slice(5, 7) + '/' + +s.slice(8, 10) + '（' + WD[wd(s)] + '）';
+  const tpeToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+
+  const HOL = {};
+  api.holidays.forEach(x => { HOL[x[0]] = { kind: x[1], name: x[2] }; });
+  api.holidaysWeekend.forEach(x => { HOL[x[0]] = { kind: '假日', name: x[1] }; });
+  const HOL_YEARS = new Set(api.holidays.map(x => x[0].slice(0, 4)));
+  const isOff = d => { const h = HOL[d]; return h ? h.kind === '假日' : (wd(d) === 0 || wd(d) === 6); };
+
+  const S = { ym: '', today: tpeToday(), rows: [], dept: DEPTS.includes(ls.get(K_F)) ? ls.get(K_F) : '', mgr: false, loading: false, loaded: '', err: '', seq: 0 };
+  S.ym = S.today.slice(0, 7);
+
+  function gridRange(ym) {
+    const first = ym + '-01', from = add(first, -wd(first));
+    const last = add(shiftYm(ym, 1) + '-01', -1);
+    return { from, to: add(last, 6 - wd(last)) };
+  }
+  function shiftYm(ym, n) { const t = +ym.slice(0, 4) * 12 + +ym.slice(5, 7) - 1 + n; return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0'); }
+  const shown = () => S.rows.filter(r => !S.dept || r.dept === S.dept);
+  const onDay = d => shown().filter(r => r.start <= d && r.end >= d)
+    .sort((a, b) => DEPTS.indexOf(a.dept) - DEPTS.indexOf(b.dept) || PERIODS.indexOf(a.period) - PERIODS.indexOf(b.period) || a.name.localeCompare(b.name, 'zh-Hant'));
+
+  /* ── 畫面 ── */
+  function paintBar() {
+    const el = $('lv-bar'); if (!el) return;
+    el.innerHTML =
+      '<button type="button" class="lv-nav" data-a="prev" aria-label="上個月">‹</button>' +
+      '<div class="lv-ym" aria-live="polite">' + +S.ym.slice(0, 4) + ' 年 ' + +S.ym.slice(5, 7) + ' 月</div>' +
+      '<button type="button" class="lv-nav" data-a="next" aria-label="下個月">›</button>' +
+      '<button type="button" class="btn btn-ghost" data-a="today">本月</button>' +
+      '<div class="lv-seg" role="group" aria-label="篩選部門">' + [''].concat(DEPTS).map(d =>
+        '<button type="button" data-a="dept" data-d="' + d + '" aria-pressed="' + (S.dept === d) + '">' + (d || '全部部門') + '</button>').join('') + '</div>' +
+      '<button type="button" class="btn btn-primary" data-a="add">＋ 我要排休</button>' +
+      '<span class="lv-sp"></span>' +
+      (S.mgr ? '<span class="lv-mgr">管理者模式：可修改全部</span><button type="button" class="btn btn-ghost" data-a="logout">登出</button>'
+             : '<button type="button" class="btn btn-ghost" data-a="login">🔑 管理者登入</button>') +
+      '<button type="button" class="btn btn-ghost" data-a="reload"' + (S.loading ? ' disabled' : '') + '>' + (S.loading ? '載入中…' : '↻ 重新載入') + '</button>';
+  }
+  function paintMsg() {
+    const el = $('lv-msg'); if (!el) return;
+    el.hidden = !S.err;
+    el.className = 'ic-msg err';
+    el.innerHTML = S.err ? esc(S.err) + '<a data-a="reload">重試</a>' : '';
+  }
+  function cellHtml(d) {
+    const h = HOL[d], list = onDay(d), n = list.length > SHOW ? SHOW - 1 : list.length;
+    const off = isOff(d);
+    return '<div class="lv-d' + (off ? ' off' : '') + (d.slice(0, 7) !== S.ym ? ' out' : '') + (d === S.today ? ' today' : '') +
+      '" role="button" tabindex="0" data-day="' + d + '" aria-label="' + esc(md(d) + (h ? ' ' + h.name : '') + '，' + list.length + ' 筆排休') + '">' +
+      '<div class="lv-dh"><span class="lv-n">' + +d.slice(8, 10) + '</span>' +
+      (h ? '<span class="lv-hol' + (h.kind === '補班' ? ' work' : '') + '" title="' + esc(h.name) + '">' + esc(h.kind === '補班' ? '補班' : h.name) + '</span>' : '') + '</div>' +
+      list.slice(0, n).map(r => '<div class="lv-c ' + CLS[r.dept] + (r.mine ? ' me' : '') + '" title="' + esc(r.dept + ' ' + r.name + ' ' + r.period) + '">' +
+        esc(r.name) + (r.period === '整天' ? '' : ' <small>' + esc(r.period) + '</small>') + '</div>').join('') +
+      (list.length > n ? '<div class="lv-more">還有 ' + (list.length - n) + ' 筆</div>' : '') + '</div>';
+  }
+  function paintBody() {
+    const el = $('lv-body'); if (!el) return;
+    const g = gridRange(S.ym); let h = '';
+    for (let d = g.from; d <= g.to; d = add(d, 1)) h += cellHtml(d);
+    const y = S.ym.slice(0, 4);
+    el.innerHTML = '<div class="lv-cal">' + WD.map(w => '<div class="lv-wd">' + w + '</div>').join('') + h + '</div>' +
+      '<div class="lv-leg">' + DEPTS.map(d => '<span><i class="' + CLS[d] + '">' + d + '</i></span>').join('') +
+      '<span><i class="me">粗框</i> 這台電腦登記的</span>' +
+      '<span>' + (HOL_YEARS.has(y) ? '假日依人事行政總處公布之 ' + (+y - 1911) + ' 年辦公日曆表' : '⚠ 尚未收錄 ' + (+y - 1911) + ' 年辦公日曆表，目前只標示週末') + '</span></div>';
+  }
+  function paintAll() { paintBar(); paintMsg(); paintBody(); }
+
+  /* ── 載入 ── */
+  async function load() {
+    const my = ++S.seq, g = gridRange(S.ym);
+    S.loading = true; paintBar();
+    const res = await api.call('lvList', { from: g.from, to: g.to, ownerKey: ownerKey() });
+    if (my !== S.seq) return false;           // 已經又換月份，這次的結果不要了
+    S.loading = false;
+    if (!res || !res.ok) {
+      S.err = /未知的 action|setup/.test((res && res.error) || '') ? '後端還沒更新到支援休假預排的版本，請先更新後端。' : '排休資料載入失敗：' + api.errText(res);
+      S.rows = []; paintAll(); return false;
+    }
+    S.err = ''; S.rows = res.rows || []; S.today = res.today || S.today; S.mgr = !!res.manager;
+    paintAll();
+    return true;
+  }
+  function go(ym) { S.ym = ym; S.rows = []; paintAll(); load(); }
+
+  /* ── 寫入結果：true＝完成；字串＝要顯示的錯誤 ── */
+  async function write(action, p) {
+    const res = await api.call(action, Object.assign({ ownerKey: ownerKey() }, p), { onNet: () => load() });
+    if (res && res.ok) return true;
+    if (res && (res.errCode === 'CONFLICT' || res.errCode === 'NOTFOUND')) load();
+    if (res && res.errCode === 'AUTH') { S.mgr = false; paintBar(); }
+    return api.errText(res);
+  }
+
+  /* ── 某一天的清單 ── */
+  function openDay(d) {
+    const list = onDay(d), h = HOL[d];
+    if (!list.length) { openForm({ start: d }); return; }
+    const m = api.openModal({
+      title: md(d) + (h ? '　' + (h.kind === '補班' ? '補班' : h.name) : '') + '　' + list.length + ' 筆排休', focus: false,
+      html: list.map(r => {
+        const can = r.mine || S.mgr;
+        return '<div class="lv-row"><span class="lv-c ' + CLS[r.dept] + '">' + esc(r.dept) + '</span><div class="lv-rm"><b>' + esc(r.name) + '</b>　' + esc(r.period) +
+          (r.days > 1 ? '<div>' + md(r.start) + '～' + md(r.end) + '，連休 ' + r.days + ' 天</div>' : '') +
+          (r.note ? '<div>原因備註：' + esc(r.note) + '</div>' : r.hasNote ? '<div>有填原因備註（僅本人與管理者可看）</div>' : '') + '</div>' +
+          (can ? '<div class="lv-ra"><button type="button" class="ic-b" data-e="' + esc(r.id) + '">修改</button><button type="button" class="ic-b ic-b-d" data-x="' + esc(r.id) + '">刪除</button></div>' : '') + '</div>';
+      }).join('') + (S.dept ? '<div class="mt-hint">目前只顯示「' + esc(S.dept) + '」</div>' : '') +
+        '<div class="mt-err" id="lv-derr"></div>' +
+        '<div class="mt-mf"><button type="button" class="btn btn-ghost" data-mclose>關閉</button><button type="button" class="btn btn-primary" id="lv-dadd">＋ 這天排休</button></div>'
+    });
+    m.q('#lv-dadd').onclick = () => { m.close(); openForm({ start: d }); };
+    m.el.addEventListener('click', async ev => {
+      const e = ev.target.closest('[data-e]'), x = ev.target.closest('[data-x]');
+      const r = list.find(q => q.id === ((e && e.dataset.e) || (x && x.dataset.x))); if (!r) return;
+      if (e) { m.close(); openForm(r); return; }
+      if (!confirm('確定刪除「' + r.dept + ' ' + r.name + '」' + md(r.start) + (r.days > 1 ? '～' + md(r.end) + ' 共 ' + r.days + ' 天' : '') + ' 的排休？' + (r.days > 1 ? '\n整段連休會一起刪除。' : ''))) return;
+      x.disabled = true;
+      const res = await write('lvDelete', { id: r.id, updatedAt: r.updatedAt });
+      if (res === true) { m.close(); api.toast('已刪除'); load(); return; }
+      x.disabled = false; const er = m.q('#lv-derr'); er.textContent = res; er.style.display = 'block';
+    });
+  }
+
+  /* ── 登記／修改 ── */
+  function openForm(r) {
+    const edit = !!r.id;
+    let me = {}; try { me = JSON.parse(ls.get(K_ME) || '{}') || {}; } catch (e) { }
+    const v = edit ? r : { dept: S.dept || me.dept || '', name: me.name || '', start: r.start, days: 1, period: '整天', note: '' };
+    const opt = (a, cur) => a.map(x => '<option' + (x === cur ? ' selected' : '') + '>' + x + '</option>').join('');
+    const m = api.openModal({
+      title: edit ? '修改排休' : '登記排休', backdrop: false, focus: false,
+      html: '<form class="mt-form" id="lv-f" novalidate><div class="lv-g2">' +
+        '<div class="mt-f"><label for="lv-dept">部門</label><select class="mt-in" id="lv-dept"><option value="">請選擇</option>' + opt(DEPTS, v.dept) + '</select></div>' +
+        '<div class="mt-f"><label for="lv-name">姓名</label><input class="mt-in" id="lv-name" maxlength="20" autocomplete="off" value="' + esc(v.name) + '"></div>' +
+        '<div class="mt-f"><label for="lv-start">開始日期</label><input class="mt-in" id="lv-start" type="date" value="' + esc(v.start) + '"></div>' +
+        '<div class="mt-f"><label for="lv-days">連休幾天</label><input class="mt-in" id="lv-days" type="number" inputmode="numeric" min="1" max="' + DAYS_MAX + '" value="' + v.days + '"></div></div>' +
+        '<div class="mt-f"><label for="lv-period">時段</label><select class="mt-in" id="lv-period">' + opt(PERIODS, v.period) + '</select></div>' +
+        '<div class="mt-f"><label for="lv-note">原因備註（只有本人與管理者看得到）</label><textarea class="mt-in" id="lv-note" rows="2" maxlength="200">' + esc(v.note) + '</textarea></div>' +
+        '<div class="lv-pv" id="lv-pv"></div><div class="mt-err" id="lv-err"></div>' +
+        '<div class="mt-mf"><button type="button" class="btn btn-ghost" data-mclose>取消</button><button type="submit" class="btn btn-primary" id="lv-ok">' + (edit ? '儲存修改' : '送出排休') + '</button></div></form>'
+    });
+    const g = k => m.q('#lv-' + k), days = () => /^\d{1,2}$/.test(g('days').value.trim()) ? +g('days').value : 0;
+    const err = t => { g('err').textContent = t; g('err').style.display = t ? 'block' : 'none'; };
+    function preview() {
+      const d = g('start').value, n = days();
+      if (!okDate(d) || n < 1 || n > DAYS_MAX) { g('pv').textContent = '請填開始日期與天數（1～' + DAYS_MAX + '）。'; return; }
+      let off = 0; for (let i = 0; i < n; i++) if (isOff(add(d, i))) off++;
+      const p = g('period').value;
+      g('pv').innerHTML = '<b>' + md(d) + (n > 1 ? '～' + md(add(d, n - 1)) : '') + '</b>　' + (n > 1 ? '共 ' + n + ' 天' + (p === '整天' ? '' : '，每天' + p) : p) +
+        (off ? '<br>其中週末或假日 ' + off + ' 天，上班日 ' + (n - off) + ' 天（天數含假日連續計算）' : '');
+    }
+    ['start', 'days', 'period'].forEach(k => g(k).addEventListener('input', preview)); preview();
+    const f = !v.dept ? g('dept') : !v.name ? g('name') : g('days'); setTimeout(() => f.focus(), 30);
+    let busy = false;
+    g('f').addEventListener('submit', async ev => {
+      ev.preventDefault(); if (busy) return;
+      const e = { dept: g('dept').value, name: g('name').value.trim(), start: g('start').value, days: days(), period: g('period').value, note: g('note').value.trim() };
+      if (!e.dept) return err('請選擇部門');
+      if (!e.name) return err('請填寫姓名');
+      if (!okDate(e.start)) return err('請選擇開始日期');
+      if (e.days < 1 || e.days > DAYS_MAX) return err('連休天數請填 1～' + DAYS_MAX);
+      if (edit) { e.id = r.id; e.updatedAt = r.updatedAt; }
+      err(''); busy = true; g('ok').disabled = true; g('ok').textContent = '儲存中…';
+      const res = await write('lvSave', { entry: e });
+      busy = false;
+      if (res !== true) { if (!m.closed) { g('ok').disabled = false; g('ok').textContent = edit ? '儲存修改' : '送出排休'; err(res); } else api.toast(res, 'err'); return; }
+      if (!edit && !S.mgr) ls.set(K_ME, JSON.stringify({ dept: e.dept, name: e.name }));
+      m.close(); api.toast(edit ? '已修改排休' : '已登記排休');
+      if (S.dept && S.dept !== e.dept) setDept('');       // 篩選中的部門不同時改看全部，避免以為沒存到
+      const ym = e.start.slice(0, 7);
+      if (ym !== S.ym) go(ym); else load();
+    });
+  }
+
+  function setDept(d) { S.dept = d; ls.set(K_F, d); paintBar(); paintBody(); }
+
+  function onClick(ev) {
+    const t = ev.target.closest('[data-a]');
+    if (!t) { const c = ev.target.closest('[data-day]'); if (c && !S.err) openDay(c.dataset.day); return; }
+    switch (t.dataset.a) {
+      case 'prev': go(shiftYm(S.ym, -1)); break;
+      case 'next': go(shiftYm(S.ym, 1)); break;
+      case 'today': go(S.today.slice(0, 7)); break;
+      case 'dept': setDept(t.dataset.d); break;
+      case 'add': openForm({ start: S.today.slice(0, 7) === S.ym ? S.today : S.ym + '-01' }); break;
+      case 'reload': load(); break;
+      case 'login': api.loginModal({ hint: '請輸入主管密碼。登入後可以修改、刪除所有人的排休，並看到原因備註。',
+        onSuccess: role => { if (role !== 'manager') api.toast('這組不是主管密碼，無法使用管理者權限', 'err'); load(); } }); break;
+      case 'logout': api.logout().then(() => { S.mgr = false; load(); }); break;
+    }
+  }
+  function init() {
+    const p = $('panel-leave');
+    p.addEventListener('click', onClick);
+    p.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-day]')) { e.preventDefault(); openDay(e.target.dataset.day); }
+    });
+    paintAll();
+    const sw = window.switchTool;
+    window.switchTool = function (id) { const r = sw.apply(this, arguments); if (id === 'leave') load(); return r; };
+  }
+  init();
+  return { load, S };
+})();
+/* ── /TOOL L ── */
+
+
 
 
 (function initialRoute() {
