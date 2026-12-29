@@ -1488,6 +1488,51 @@ button.mt-chip.ph:hover{background:#cfe5f8}
 .mt-pv-img{display:block;max-width:100%;max-height:70vh;margin:0 auto;object-fit:contain;border-radius:6px;border:1px solid var(--cip-border);background:#f4f1ec;cursor:zoom-in}
 .mt-pv-ph{display:flex;align-items:center;justify-content:center;min-height:120px;padding:14px;text-align:center;font-size:13px;color:var(--cip-text2);background:#ececec;border:1px dashed #b5b5b5;border-radius:6px;word-break:break-word}
 /* ── /Tool I CSS ── */
+/* ── 活動專區 ── */
+.ev-hero{background:linear-gradient(135deg,#3d3d3d 0%,#2a2a2a 100%);color:#fff;border-radius:12px;padding:22px 24px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center;border-bottom:4px solid var(--cip-orange)}
+.ev-hi{flex:1 1 320px;min-width:0}
+.ev-t{font-size:24px;font-weight:800;letter-spacing:.02em}
+.ev-meta{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin-top:12px;font-size:15px;line-height:1.5}
+.ev-meta dt{color:#f5c76a;font-weight:700;white-space:nowrap}
+.ev-meta dd{margin:0;overflow-wrap:anywhere}
+.ev-meta a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:13px;margin-left:8px;white-space:nowrap}
+.ev-go{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ev-go .btn{font-size:17px;padding:14px 30px}
+.ev-cd{font-size:13px;color:#ddd}
+.ev-cd b{color:#f5c76a;font-size:18px}
+.ev-mine{margin-top:12px;background:#f3fbf6;border:1px solid #bfe3cc;border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.7;color:#1a5c35}
+.ev-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 10px}
+.ev-sum div{background:#fff;border:1px solid var(--cip-border);border-radius:8px;padding:10px;text-align:center}
+.ev-sum b{display:block;font-size:24px;font-variant-numeric:tabular-nums;color:var(--cip-text)}
+.ev-sum span{font-size:12px;color:var(--cip-text2)}
+.ev-lh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:18px 0 8px}
+.ev-lh h3{font-size:16px;margin:0;margin-right:auto}
+.ev-tw{background:#fff;border:1px solid var(--cip-border);border-radius:8px;overflow:auto}
+.ev-tb{width:100%;border-collapse:collapse;font-size:14px}
+.ev-tb th{background:var(--cip-offwhite);color:var(--cip-text2);font-size:12px;text-align:left;padding:8px 12px;border-bottom:1px solid var(--cip-border);white-space:nowrap}
+.ev-tb td{padding:8px 12px;border-bottom:1px solid var(--cip-warm);vertical-align:top;overflow-wrap:anywhere}
+.ev-tb tr:last-child td{border-bottom:0}
+.ev-tb tr.me td{background:#fffaef}
+.ev-no{color:var(--cip-text3);font-variant-numeric:tabular-nums;width:40px}
+.ev-tb td:nth-child(2),.ev-tb td:nth-child(3),.ev-tb td:nth-child(4){white-space:nowrap;overflow-wrap:normal}
+.ev-veg{white-space:nowrap;display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;background:#cfead6;color:#1a5c35}
+.ev-meat{font-size:12px;color:var(--cip-text3)}
+.ev-ops{white-space:nowrap;text-align:right}
+.ev-ops .ic-b{margin-left:4px}
+.ev-empty{padding:28px;text-align:center;color:var(--cip-text3);font-size:14px}
+.ev-rad{display:flex;gap:10px}
+.ev-rad label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--cip-border2);border-radius:6px;padding:10px;font-size:14px;cursor:pointer}
+.ev-rad input{accent-color:var(--cip-orange)}
+.ev-rad label:has(input:checked){border-color:var(--cip-orange);background:var(--cip-orange-bg);font-weight:700}
+@media(max-width:820px){
+  .ev-hero{padding:18px}
+  .ev-t{font-size:20px}
+  .ev-go{width:100%}.ev-go .btn{width:100%}
+  .ev-tb th:nth-child(1),.ev-tb td:nth-child(1){display:none}
+  .ev-tb td,.ev-tb th{padding:8px 6px}
+  .ev-tb{font-size:13px}
+  .ev-ops .ic-b{display:block;width:100%;margin:0 0 4px;padding:7px 8px}
+}
 /* ── Tool L 休假預排 ── */
 .lv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
 .lv-bar .btn{padding:8px 14px}
@@ -2509,6 +2554,8 @@ button.mt-chip.ph:hover{background:#cfe5f8}
       <div id="ic-body"></div>
     </div><!-- /panel-icc -->
 
+    <div id="ev-panels"><!-- 活動專區：由 EVENTS 設定產生 --></div>
+
     <!-- ══════════════════════════════
          TOOL L: 生產部休假預排
     ══════════════════════════════ -->
@@ -2577,6 +2624,7 @@ const TOOL_META = {
   ext:  { title: '分機表', sub: '各樓層分機與人員位置' },
   icc:  { title: 'ICC 校色檔更新日誌', sub: '輸出機台 ICC profile 更新／驗證紀錄與到期提醒' },
   matl: { title: '1F 耗材剩餘', sub: '一樓卷材剩餘長度登記：先選類別、再選材料，自動換算才數' },
+  weiya2026: { title: '2026 尾牙活動', sub: '2027/1/23（六）台北國泰萬怡酒店・線上報名' },
   leave: { title: '生產部休假預排', sub: '點日期登記排休 → 依部門查看每天誰休假' },
 };
 
@@ -2589,6 +2637,7 @@ const TOOL_CATS = [
   { key: 'sales',    name: '業務工具', icon: '💼', desc: '業務專案與客戶需求',             tools: ['posm'] },
   { key: 'acct',     name: '會計工具', icon: '🧾', desc: '帳務核對',                       tools: ['tc'] },
   { key: 'mgmt',     name: '管理工具', icon: '📈', desc: '產能統計、急件追蹤與休假預排',     tools: ['pc', 'urgent', 'leave'], badge: 'ug-badge' },
+  { key: 'event',    name: '活動專區', icon: '🎉', desc: '公司與福委會活動報名',           tools: ['weiya2026'] },
 ];
 const TOOL_INFO = {
   lamp:   { icon: '🔆', tag: 'A', desc: '從多分頁工單中篩選含指定關鍵字的資料列，清洗換行與欄號格式，匯出 XLSX / TXT 報表。' },
@@ -2601,16 +2650,18 @@ const TOOL_INFO = {
   ship:   { icon: '📦', tag: 'H', desc: '包裝掃碼登錄的資料依施工地點彙整，供出件人員登打貨運或匯出。' },
   icc:    { icon: '🎨', tag: 'J', desc: '記錄每台輸出機各個 ICC 校色檔的更新與驗證，預設每季到期，快到期或過期會主動提醒。' },
   matl:   { icon: '🧻', tag: 'K', desc: '登記一樓卷材剩餘長度，先選類別再選材料，自動帶出編號並換算才數；主管可自行增加類別與材料選項。' },
+  weiya2026: { icon: '🧧', label: '活動報名', desc: '2027/1/23（六）台北國泰萬怡酒店 2 樓荷花＋茶花廳。線上報名，填部門、姓名、是否吃素，可看到報名名單。' },
   leave:  { icon: '🏖️', tag: 'L', desc: '生產部休假日曆，標示國定假日；點日期登記連休天數與時段，可只看印前、輸出或後製。' },
   maint:  { icon: '🛠️', tag: 'I', desc: '同事線上報修，設備工程師排程維修、休假與外出，可寄故障／恢復通知給全公司，並統計稼動率。' },
 };
 const catOf = id => TOOL_CATS.find(c => c.tools.indexOf(id) >= 0) || null;
 
+const esc0 = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function toolCardHtml(id) {
   const t = TOOL_INFO[id] || {}, m = TOOL_META[id] || { title: id };
   return '<div class="welcome-card" onclick="switchTool(\'' + id + '\')">' +
     '<span class="welcome-card-icon">' + (t.icon || '🔧') + '</span>' +
-    '<div class="welcome-card-label">Tool ' + (t.tag || '') + '</div>' +
+    '<div class="welcome-card-label">' + esc0(t.label || 'Tool ' + (t.tag || '')) + '</div>' +
     '<div class="welcome-card-title">' + m.title + '</div>' +
     '<div class="welcome-card-desc">' + (t.desc || m.sub || '') + '</div></div>';
 }
@@ -5844,6 +5895,43 @@ const MAINT = (() => {
     return { ok: true, entry: view(o) };
   }
 
+  /* ════════ 活動報名 模擬後端：規則與 .gs 的 ev* 一致；人名全是假的 ════════ */
+  function mockEvent(st, b, isMgr, E) {
+    if (!/^[A-Za-z0-9_-]{1,40}$/.test(b.eventId || '')) return E('活動代號不正確', 'INVALID');
+    st.events = st.events || {};
+    if (!st.events[b.eventId]) {
+      const mk = (dept, name, veg, note, t) => ({ id: iccRid('E-'), dept, name, veg, note, owner: 'other', createdAt: t, updatedAt: 'u0' });
+      st.events[b.eventId] = [mk('業務部', '王小明', false, '', '2026-12-20 09:10'), mk('生產部', '陳美玲', true, '蛋奶素', '2026-12-20 10:02'), mk('行政部', '林大華', false, '', '2026-12-21 14:30')];
+    }
+    const L = st.events[b.eventId], key = /^[A-Za-z0-9-]{20,64}$/.test(b.ownerKey || '') ? b.ownerKey : '';
+    const mine = o => !!key && o.owner === key, nk = t => String(t).replace(/\s+/g, '').toLowerCase();
+    const view = o => ({ id: o.id, dept: o.dept, name: o.name, veg: o.veg, note: (mine(o) || isMgr) ? o.note : '', hasNote: !!o.note, mine: mine(o), createdAt: o.createdAt, updatedAt: o.updatedAt });
+    const deny = () => E('這筆不是用這台電腦報名的，只有原本那台電腦或管理者可以修改、取消', 'DENIED');
+    if (b.action === 'evList') return { ok: true, today: tpeToday(), manager: isMgr, rows: L.map(view) };
+    if (b.action === 'evDelete') {
+      const i = L.findIndex(o => o.id === b.id); if (i < 0) return E('找不到這筆報名（可能已被取消），請重新整理', 'NOTFOUND');
+      if (!mine(L[i]) && !isMgr) return deny();
+      if (b.updatedAt !== L[i].updatedAt) return E('這筆報名剛剛被修改過，請重新整理後再編輯', 'CONFLICT');
+      L.splice(i, 1); return { ok: true };
+    }
+    const e = b.entry || {}, dept = String(e.dept || '').trim(), name = String(e.name || '').trim(), note = String(e.note || '').trim();
+    if (!dept || dept.length > 20) return E('請填寫部門（20 字內）', 'INVALID');
+    if (!name || name.length > 20) return E('請填寫姓名（20 字內）', 'INVALID');
+    if (note.length > 200) return E('其他備註不可超過 200 字', 'INVALID');
+    if (typeof e.veg !== 'boolean') return E('請選擇是否吃素', 'INVALID');
+    let o = null;
+    if (e.id) {
+      o = L.find(x => x.id === e.id); if (!o) return E('找不到這筆報名（可能已被取消），請重新整理', 'NOTFOUND');
+      if (!mine(o) && !isMgr) return deny();
+      if (e.updatedAt !== o.updatedAt) return E('這筆報名剛剛被修改過，請重新整理後再編輯', 'CONFLICT');
+    } else if (!key) return E('這個瀏覽器無法記住識別碼', 'INVALID');
+    const dup = L.find(x => x !== o && nk(x.dept) === nk(dept) && nk(x.name) === nk(name));
+    if (dup) return E(dup.dept + ' ' + dup.name + ' 已經報名過了', 'INVALID');
+    if (!o) { o = { id: iccRid('E-'), owner: key, createdAt: tpeStamp() }; L.push(o); }
+    Object.assign(o, { dept, name, veg: e.veg, note, updatedAt: String(Date.now()) + Math.random() });
+    return { ok: true, entry: view(o) };
+  }
+
   function mockDispatch(st, b) {
     const A = b.action, now = Date.now();
     const E = (error, errCode, extra) => Object.assign({ ok: false, error: error, errCode: errCode }, extra || {});
@@ -6061,6 +6149,8 @@ const MAINT = (() => {
         return mockIcc(st, b, today, E);
       case 'lvList': case 'lvSave': case 'lvDelete':
         return mockLeave(st, b, today, role === 'manager', E);
+      case 'evList': case 'evSave': case 'evDelete':
+        return mockEvent(st, b, role === 'manager', E);
       default: return E('未知的 action：' + A, 'INVALID');
     }
   }
@@ -6129,7 +6219,7 @@ const MAINT = (() => {
 
   const RETRY_SAFE = ['ping', 'bootstrap', 'whoami', 'auth', 'logout', 'stats', 'doneItems', 'listBlocks', 'listFaults',
                       'submitRequest', 'sendFault', 'saveCalendar', 'importHolidays', 'getPhotos', 'getDirectory',
-                      'iccList', 'iccLog', 'lvList'];   // ICC 只放唯讀類；寫入類（iccSave*／iccUpdate…）不重送   // saveDirectory 不重試
+                      'iccList', 'iccLog', 'lvList', 'evList'];   // ICC 只放唯讀類；寫入類（iccSave*／iccUpdate…）不重送   // saveDirectory 不重試
   async function call(action, params, opts) {
     opts = opts || {};
     S.loading++; paintStatus();
@@ -9304,6 +9394,185 @@ const LEAVE = (() => {
   return { load, S };
 })();
 /* ── /TOOL L ── */
+
+/* ════════════════════════════════════════════════
+   活動專區  (namespace: EVT)
+   一個活動＝EVENTS 一筆設定＋TOOL_CATS「event」分類裡的一個工具 id（同時要在 TOOL_META、TOOL_INFO 各補一筆）。
+   報名資料存在後端「活動報名」分頁（evList／evSave／evDelete），以 eventId 區分活動。
+   修改、取消規則同休假預排：同一台電腦（瀏覽器識別碼）或主管登入。
+════════════════════════════════════════════════ */
+const EVT = (() => {
+  const EVENTS = {
+    weiya2026: {
+      title: '2026 尾牙活動', date: '2027-01-23',
+      place: '台北國泰萬怡酒店', room: '2 樓 荷花＋茶花廳', addr: '台北市民生東路三段 6 號 2 樓'
+    }
+  };
+  const api = MAINT.api, esc = api.esc;
+  const WD = ['日', '一', '二', '三', '四', '五', '六'], K_KEY = 'cipLeave:key', K_ME = 'cipEvent:me';
+  const ls = {
+    get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { } }
+  };
+  /* 與休假預排共用同一組識別碼（後端各自加不同前綴雜湊） */
+  function ownerKey() {
+    let k = ls.get(K_KEY);
+    if (!/^[A-Za-z0-9-]{20,64}$/.test(k)) {
+      k = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+      ls.set(K_KEY, k);
+    }
+    return ls.get(K_KEY) === k ? k : '';
+  }
+  const tpeToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  const dayNo = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) / 864e5;
+  const fmtDate = s => +s.slice(0, 4) + '/' + +s.slice(5, 7) + '/' + +s.slice(8, 10) + '（' + WD[new Date(dayNo(s) * 864e5).getUTCDay()] + '）';
+  const ST = {};
+  const $q = (id, sel) => document.querySelector('#panel-' + id + ' ' + sel);
+
+  function sorted(rows) {
+    return rows.slice().sort((a, b) => a.dept.localeCompare(b.dept, 'zh-Hant') || (a.createdAt < b.createdAt ? -1 : a.createdAt > b.createdAt ? 1 : 0));
+  }
+  function paint(id) {
+    const ev = EVENTS[id], S = ST[id], el = $q(id, '.ev-body'); if (!el) return;
+    const left = dayNo(ev.date) - dayNo(S.today), closed = left < 0;
+    const mine = S.rows.filter(r => r.mine), veg = S.rows.filter(r => r.veg).length;
+    const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(ev.place + ' ' + ev.addr);
+    const showNote = S.rows.some(r => r.note);
+    let h = '<div class="ev-hero"><div class="ev-hi"><div class="ev-t">' + esc(ev.title) + '</div><dl class="ev-meta">' +
+      '<dt>日期</dt><dd>' + esc(fmtDate(ev.date)) + '</dd>' +
+      '<dt>地點</dt><dd>' + esc(ev.place) + '　' + esc(ev.room) + '</dd>' +
+      '<dt>地址</dt><dd>' + esc(ev.addr) + '<a href="' + esc(map) + '" target="_blank" rel="noopener">開啟地圖 ↗</a></dd></dl></div>' +
+      '<div class="ev-go">' + (closed ? '<div class="ev-cd">活動已結束，感謝參與</div>'
+        : '<button type="button" class="btn btn-primary" data-a="join">🙋 我要報名參加</button>' +
+          '<div class="ev-cd">' + (left === 0 ? '<b>就是今天！</b>' : '距離活動還有 <b>' + left + '</b> 天') + '</div>') + '</div></div>';
+    if (mine.length) h += '<div class="ev-mine">✅ 這台電腦已幫 ' + mine.map(r => '<b>' + esc(r.dept + ' ' + r.name) + '</b>').join('、') + ' 報名完成，要修改或取消請到下方名單操作。</div>';
+    if (S.err) h += '<div class="ic-msg err" style="margin-top:12px">' + esc(S.err) + '<a data-a="reload">重試</a></div>';
+    h += '<div class="ev-sum"><div><b>' + S.rows.length + '</b><span>報名人數</span></div><div><b>' + (S.rows.length - veg) + '</b><span>葷食</span></div><div><b>' + veg + '</b><span>素食</span></div></div>';
+    h += '<div class="ev-lh"><h3>報名名單</h3>' +
+      (S.mgr ? '<span class="lv-mgr">管理者模式</span><button type="button" class="btn btn-ghost" data-a="xls">⬇ 匯出 Excel</button><button type="button" class="btn btn-ghost" data-a="logout">登出</button>'
+             : '<button type="button" class="btn btn-ghost" data-a="login">🔑 管理者登入</button>') +
+      '<button type="button" class="btn btn-ghost" data-a="reload"' + (S.loading ? ' disabled' : '') + '>' + (S.loading ? '載入中…' : '↻ 重新載入') + '</button></div>';
+    h += S.rows.length
+      ? '<div class="ev-tw"><table class="ev-tb"><thead><tr><th>#</th><th>部門</th><th>姓名</th><th>飲食</th>' + (showNote ? '<th>其他備註</th>' : '') + '<th></th></tr></thead><tbody>' +
+        sorted(S.rows).map((r, i) => '<tr class="' + (r.mine ? 'me' : '') + '"><td class="ev-no">' + (i + 1) + '</td><td>' + esc(r.dept) + '</td><td><b>' + esc(r.name) + '</b></td>' +
+          '<td>' + (r.veg ? '<span class="ev-veg">素食</span>' : '<span class="ev-meat">葷食</span>') + '</td>' +
+          (showNote ? '<td>' + esc(r.note) + '</td>' : '') +
+          '<td class="ev-ops">' + ((r.mine || S.mgr) && !closed ? '<button type="button" class="ic-b" data-e="' + esc(r.id) + '">修改</button><button type="button" class="ic-b ic-b-d" data-x="' + esc(r.id) + '">取消報名</button>' : '') + '</td></tr>').join('') +
+        '</tbody></table></div>'
+      : '<div class="ev-tw"><div class="ev-empty">' + (S.loading && !S.loaded ? '載入中…' : '目前還沒有人報名，按上方〔我要報名參加〕成為第一位！') + '</div></div>';
+    el.innerHTML = h;
+  }
+
+  async function load(id) {
+    const S = ST[id], my = ++S.seq;
+    S.loading = true; paint(id);
+    const res = await api.call('evList', { eventId: id, ownerKey: ownerKey() });
+    if (my !== S.seq) return;
+    S.loading = false;
+    if (!res || !res.ok) {
+      S.err = /未知的 action/.test((res && res.error) || '') ? '後端還沒更新到支援活動報名的版本，請先更新後端。' : '報名名單載入失敗：' + api.errText(res);
+    } else { S.err = ''; S.rows = res.rows || []; S.today = res.today || S.today; S.mgr = !!res.manager; S.loaded = true; }
+    paint(id);
+  }
+  async function write(id, action, p) {
+    const res = await api.call(action, Object.assign({ eventId: id, ownerKey: ownerKey() }, p), { onNet: () => load(id) });
+    if (res && res.ok) return true;
+    if (res && (res.errCode === 'CONFLICT' || res.errCode === 'NOTFOUND')) load(id);
+    if (res && res.errCode === 'AUTH') { ST[id].mgr = false; paint(id); }
+    return api.errText(res);
+  }
+
+  function openForm(id, r) {
+    const S = ST[id], edit = !!(r && r.id);
+    let me = {}; try { me = JSON.parse(ls.get(K_ME) || '{}') || {}; } catch (e) { }
+    const v = edit ? r : { dept: me.dept || '', name: S.rows.some(x => x.mine) ? '' : (me.name || ''), veg: null, note: '' };
+    const depts = [...new Set(S.rows.map(x => x.dept).concat(me.dept ? [me.dept] : []))].sort((a, b) => a.localeCompare(b, 'zh-Hant'));
+    const m = api.openModal({
+      title: (edit ? '修改報名　' : '報名　') + EVENTS[id].title, backdrop: false, focus: false,
+      html: '<form class="mt-form" id="ev-f" novalidate><div class="lv-g2">' +
+        '<div class="mt-f"><label for="ev-dept">部門</label><input class="mt-in" id="ev-dept" maxlength="20" autocomplete="off" list="ev-dl" placeholder="例：生產部" value="' + esc(v.dept) + '">' +
+        '<datalist id="ev-dl">' + depts.map(d => '<option value="' + esc(d) + '">').join('') + '</datalist></div>' +
+        '<div class="mt-f"><label for="ev-name">姓名</label><input class="mt-in" id="ev-name" maxlength="20" autocomplete="off" value="' + esc(v.name) + '"></div></div>' +
+        '<div class="mt-f"><span class="mt-fl">是否吃素</span><div class="ev-rad" role="radiogroup" aria-label="是否吃素">' +
+        '<label><input type="radio" name="ev-veg" value="0"' + (v.veg === false ? ' checked' : '') + '> 否（葷食）</label>' +
+        '<label><input type="radio" name="ev-veg" value="1"' + (v.veg === true ? ' checked' : '') + '> 是（素食）</label></div></div>' +
+        '<div class="mt-f"><label for="ev-note">其他備註（選填，只有本人與管理者看得到）</label><textarea class="mt-in" id="ev-note" rows="2" maxlength="200" placeholder="例：蛋奶素、會晚到、不吃牛">' + esc(v.note) + '</textarea></div>' +
+        '<div class="mt-err" id="ev-err"></div>' +
+        '<div class="mt-mf"><button type="button" class="btn btn-ghost" data-mclose>取消</button><button type="submit" class="btn btn-primary" id="ev-ok">' + (edit ? '儲存修改' : '確認報名') + '</button></div></form>'
+    });
+    const g = k => m.q('#ev-' + k), err = t => { g('err').textContent = t; g('err').style.display = t ? 'block' : 'none'; };
+    setTimeout(() => (!v.dept ? g('dept') : !v.name ? g('name') : m.q('input[name=ev-veg]')).focus(), 30);
+    let busy = false;
+    g('f').addEventListener('submit', async e => {
+      e.preventDefault(); if (busy) return;
+      const vg = m.q('input[name=ev-veg]:checked');
+      const o = { dept: g('dept').value.trim(), name: g('name').value.trim(), veg: vg ? vg.value === '1' : null, note: g('note').value.trim() };
+      if (!o.dept) return err('請填寫部門');
+      if (!o.name) return err('請填寫姓名');
+      if (o.veg === null) return err('請選擇是否吃素');
+      if (edit) { o.id = r.id; o.updatedAt = r.updatedAt; }
+      err(''); busy = true; g('ok').disabled = true; g('ok').textContent = '送出中…';
+      const res = await write(id, 'evSave', { entry: o });
+      busy = false;
+      if (res !== true) { if (!m.closed) { g('ok').disabled = false; g('ok').textContent = edit ? '儲存修改' : '確認報名'; err(res); } else api.toast(res, 'err'); return; }
+      if (!edit && !S.mgr) ls.set(K_ME, JSON.stringify({ dept: o.dept, name: o.name }));
+      m.close(); api.toast(edit ? '已修改報名資料' : '報名完成！名單在頁面下方'); await load(id);
+      if (!edit) { const t = $q(id, '.ev-lh'); if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  }
+
+  async function exportXls(id) {
+    const S = ST[id], ev = EVENTS[id];
+    if (typeof XLSX === 'undefined') { api.toast('Excel 元件尚未載入，請重新整理後再試', 'err'); return; }
+    const aoa = [['#', '部門', '姓名', '飲食', '其他備註', '報名時間']].concat(sorted(S.rows).map((r, i) => [i + 1, r.dept, r.name, r.veg ? '素食' : '葷食', r.note, r.createdAt]));
+    aoa.push([], ['合計', S.rows.length + ' 人', '', '素食 ' + S.rows.filter(r => r.veg).length + ' 人']);
+    const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = [{ wch: 5 }, { wch: 14 }, { wch: 12 }, { wch: 8 }, { wch: 36 }, { wch: 17 }];
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, '報名名單');
+    XLSX.writeFile(wb, ev.title + '_報名名單_' + S.today + '.xlsx');
+  }
+
+  function onClick(id, e) {
+    const S = ST[id], t = e.target.closest('[data-a],[data-e],[data-x]'); if (!t) return;
+    const r = S.rows.find(x => x.id === (t.dataset.e || t.dataset.x));
+    if (t.dataset.e && r) return openForm(id, r);
+    if (t.dataset.x && r) {
+      if (!confirm('確定取消「' + r.dept + ' ' + r.name + '」的報名？')) return;
+      t.disabled = true;
+      write(id, 'evDelete', { id: r.id, updatedAt: r.updatedAt }).then(res => {
+        if (res === true) { api.toast('已取消報名'); load(id); } else { t.disabled = false; api.toast(res, 'err'); }
+      });
+      return;
+    }
+    switch (t.dataset.a) {
+      case 'join': openForm(id); break;
+      case 'reload': load(id); break;
+      case 'xls': exportXls(id); break;
+      case 'login': api.loginModal({ hint: '請輸入主管密碼。登入後可以修改、取消所有人的報名，看到其他備註，並匯出 Excel。',
+        onSuccess: role => { if (role !== 'manager') api.toast('這組不是主管密碼，無法使用管理者權限', 'err'); load(id); } }); break;
+      case 'logout': api.logout().then(() => { S.mgr = false; load(id); }); break;
+    }
+  }
+
+  function init() {
+    const box = document.getElementById('ev-panels');
+    Object.keys(EVENTS).forEach(id => {
+      ST[id] = { rows: [], today: tpeToday(), mgr: false, loading: false, loaded: false, err: '', seq: 0 };
+      const p = document.createElement('div');
+      p.className = 'tool-panel'; p.id = 'panel-' + id;
+      p.innerHTML = '<div class="page-head"><div class="page-head-icon">' + ((TOOL_INFO[id] || {}).icon || '🎉') + '</div><div>' +
+        '<div class="page-head-title">' + esc(EVENTS[id].title) + '</div><div class="page-head-sub">' + esc((TOOL_META[id] || {}).sub || '') + '</div></div></div><div class="ev-body"></div>';
+      box.appendChild(p);
+      p.addEventListener('click', e => onClick(id, e));
+      paint(id);
+    });
+    const sw = window.switchTool;
+    window.switchTool = function (id) { const r = sw.apply(this, arguments); if (EVENTS[id]) load(id); return r; };
+  }
+  init();
+  return { load, ST, EVENTS };
+})();
+/* ── /活動專區 ── */
+
 
 
 
